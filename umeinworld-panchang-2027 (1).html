@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>umeinworld पंचांग कैलेंडर 2027</title>
+<style>
+:root{--paper:#fff;--mut:#555;--soft:#f3f7f6;--zero:#eef2ee;--head:#0f4c4a;--pat:none;--ink:#14213d;--teal:#0f4c4a;--deep:#0a3331;--gold:#f2a007;--red:#c8102e;--blue:#e4f0f3;--yel:#fff6d6;--line:#b9c9c9;--sel:#fde2e4}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Noto Sans Devanagari","Nirmala UI","Mangal",system-ui,sans-serif;background:var(--pat),var(--deep);color:var(--ink);padding:10px;min-height:100vh}
+.wrap{max-width:1020px;margin:auto}
+.hero{display:flex;align-items:center;gap:14px;padding:12px 6px;color:#fff;flex-wrap:wrap}
+#ph{width:76px;height:76px;border-radius:50%;border:4px solid var(--gold);background:#1d6b67 center/cover;color:var(--gold);font-weight:800;font-size:.7rem;text-align:center;display:grid;place-items:center;cursor:pointer;flex:none;line-height:1.2;padding:4px}
+.logo{height:42px;width:auto}
+.hero p{font-size:.85rem;color:#bfe3df;margin-top:2px}
+.ctl{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select,.sp,.tb,.add button{font:inherit;padding:8px 12px;border-radius:8px;border:0;background:var(--paper);color:var(--ink)}
+.sp{background:var(--gold);color:#14213d;font-weight:800;cursor:pointer}.tb{cursor:pointer;font-weight:700}
+.main{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:900px){.main{grid-template-columns:1.6fr 1fr;align-items:start}.aside{position:sticky;top:10px}}
+.cal{background:var(--paper);border-radius:12px;overflow:hidden;box-shadow:0 8px 24px #0006}
+.spiral{height:18px;background:radial-gradient(circle at 50% 50%,var(--deep) 0 4px,transparent 5px) 0 0/22px 18px,var(--teal)}
+.hd{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:3px solid var(--gold)}
+.hd>button{font:inherit;font-size:1.6rem;line-height:1;width:42px;height:42px;border:0;border-radius:50%;background:var(--teal);color:#fff;cursor:pointer}
+.hd>button:disabled{opacity:.3}
+.hd .mid{flex:1;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.m{font-size:2.1rem;font-weight:800;color:var(--head);line-height:1.1}
+.mid small{display:block;font-size:.8rem;color:var(--mut)}
+.e{font-size:1.3rem;font-weight:700;letter-spacing:.04em;text-align:right}
+.page{transform-origin:top center;backface-visibility:hidden}
+.outN{animation:oN .26s ease-in forwards}.outP{animation:oP .26s ease-in forwards}
+.inN{animation:iN .3s ease-out}.inP{animation:iP .3s ease-out}
+@keyframes oN{to{transform:perspective(1200px) rotateX(-85deg);opacity:.15}}
+@keyframes oP{to{transform:perspective(1200px) rotateX(85deg);opacity:.15}}
+@keyframes iN{from{transform:perspective(1200px) rotateX(60deg);opacity:.2}}
+@keyframes iP{from{transform:perspective(1200px) rotateX(-60deg);opacity:.2}}
+.g{display:grid;grid-template-columns:repeat(7,1fr)}
+.w{background:var(--teal);color:#fff;text-align:center;padding:5px 0;font-weight:700;font-size:.85rem}
+.w:first-child{background:var(--red)}
+.c{border:1px solid var(--line);background:var(--blue);min-height:82px;padding:3px 4px;text-align:center;font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;position:relative;overflow:hidden}
+.c:nth-child(7n+3),.c:nth-child(7n+5),.c:nth-child(7n+7){background:var(--yel)}
+.c.z{background:var(--zero);border-color:var(--line);cursor:default}
+.c b{font-size:1.5rem;line-height:1.15}
+.c.sun b,.c.hol b{color:var(--red)}
+.c .t{font-size:.68rem;line-height:1.1}
+.c .l{font-size:.58rem;color:var(--red);line-height:1.15;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c .s{position:absolute;top:2px;right:3px;font-size:.55rem;color:var(--mut)}
+.c .p{position:absolute;top:2px;left:3px;font-size:.7rem}
+.c .k{position:absolute;bottom:2px;right:3px;font-size:.7rem}
+.c.sel{outline:3px solid var(--gold);outline-offset:-3px;background:var(--sel)}
+.c.today b{background:var(--ink);color:var(--paper);border-radius:6px;padding:0 5px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.chips{display:flex;gap:4px;overflow-x:auto;padding:8px 6px;background:var(--soft)}
+.chips button{font:inherit;font-size:.8rem;padding:6px 10px;border:1px solid var(--head);border-radius:14px;background:var(--paper);color:var(--head);cursor:pointer;white-space:nowrap}
+.chips button.on{background:var(--gold);border-color:var(--gold);color:#14213d;font-weight:700}
+.dt{background:var(--paper);border-radius:12px;padding:14px;border-top:6px solid var(--gold)}
+.dt h2{font-size:1.25rem;color:var(--head)}
+.dt h3{font-size:.95rem;margin:14px 0 6px;color:var(--head);border-bottom:1px solid var(--line);padding-bottom:3px}
+.dt dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin-top:8px;font-size:.93rem}
+.dt dt{color:var(--mut)}.dt dd{font-weight:600}
+.tg{margin-top:8px;display:flex;flex-wrap:wrap;gap:5px}
+.tg span{background:var(--sel);color:var(--red);border-radius:12px;padding:2px 10px;font-size:.85rem;font-weight:600}
+.dt ul{list-style:none;padding:0;font-size:.92rem}.dt li{padding:3px 0;display:flex;justify-content:space-between;gap:8px}
+.dt li i{font-style:normal;color:var(--mut);font-size:.8rem}
+.dt li u{text-decoration:none;color:var(--red);cursor:pointer;padding:0 6px}
+.add{display:flex;gap:6px;margin-top:8px}.add input{flex:1;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;min-width:0;background:var(--paper);color:var(--ink)}
+.add button{background:var(--teal);color:#fff;cursor:pointer}
+.note{font-size:.72rem;color:#bfe3df;margin:12px 2px}
+@media(max-width:480px){.c{min-height:66px}.c b{font-size:1.15rem}.c .t{font-size:.6rem}.m{font-size:1.5rem}.ctl{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.outN,.outP,.inN,.inP{animation:none}}
+.fl{padding:10px 12px 12px;border-top:3px solid var(--gold)}
+.fl h3{font-size:1rem;color:var(--head);margin-bottom:6px}
+.fl ul{list-style:none;padding:0;display:grid;gap:4px}
+.fl li button,.fb{font:inherit;text-align:left;width:100%;border:1px solid var(--line);background:var(--yel);border-radius:8px;padding:7px 10px;cursor:pointer;color:var(--ink);font-size:.9rem}
+.fl li button:hover,.fb:hover{background:var(--sel)}
+.fl li button b{color:var(--red);margin-right:4px}
+.fl .vr{font-size:.82rem;color:var(--mut);margin-top:8px;line-height:1.6}
+.fb{width:auto;border-radius:12px;padding:3px 10px;background:var(--sel);color:var(--red);font-weight:700;font-size:.85rem}
+#an{position:fixed;inset:0;background:#000b;display:grid;place-items:center;z-index:9;padding:12px}
+#an[hidden]{display:none}
+.ab{background:var(--teal);border-radius:16px;padding:10px;width:min(380px,100%);text-align:center;color:#fff}
+.ab canvas{width:100%;border-radius:10px;display:block}
+#at{font-size:1.25rem;font-weight:800;margin:10px 4px 2px;color:var(--gold)}
+.ab small{display:block;color:#bfe3df}
+.ac{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.ac button{font:inherit;font-weight:700;padding:8px 14px;border:0;border-radius:8px;cursor:pointer;background:#fff;color:#14213d}
+#ag{background:var(--gold)!important}
+.tp{background:var(--paper);color:var(--ink);border-radius:12px;padding:12px 14px;margin-bottom:12px;box-shadow:0 6px 18px #0005}
+.tp[hidden]{display:none}
+.tp h4{font-size:.9rem;margin:0 0 8px;color:var(--head)}
+.tp .row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.tp .row:last-child{margin-bottom:0}
+.sw{width:56px;border:0;background:none;cursor:pointer;font:inherit;font-size:.68rem;color:var(--ink);text-align:center;padding:0}
+.sw i{display:block;width:40px;height:40px;border-radius:50%;margin:0 auto 3px;border:3px solid transparent;box-shadow:0 0 0 1px var(--line)}
+.sw.on i{border-color:var(--paper);box-shadow:0 0 0 3px var(--ink)}
+.pt{font:inherit;font-size:.85rem;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+.pt.on{background:var(--gold);border-color:var(--gold);color:#14213d;font-weight:700}
+.sb{display:flex;gap:8px;margin-bottom:10px}
+.sb input{flex:1;font:inherit;padding:9px 12px;border-radius:8px;border:0;background:var(--paper);color:var(--ink);min-width:0}
+.sm{color:#ffe08a;font-size:.85rem;margin:-4px 2px 8px}.sm:empty{display:none}
+.sr{max-height:280px;overflow:auto;padding:6px}
+.sr button{display:block;width:100%;text-align:left;font:inherit;font-size:.9rem;padding:7px 8px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.sr button:hover{background:var(--sel)}.sr b{color:var(--red)}
+.bn{background:var(--gold);color:#14213d;font-weight:700;border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:.9rem}
+.rs{border-top:3px solid var(--gold);padding:8px 12px 12px}
+.rs summary{cursor:pointer;font-weight:700;color:var(--head)}
+.rs label{display:block;font-size:.85rem;margin:8px 0;color:var(--mut)}.rs select{border:1px solid var(--line);padding:4px 8px}
+.rg{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+@media(min-width:560px){.rg{grid-template-columns:repeat(3,1fr)}}
+.ri{border:1px solid var(--line);background:var(--yel);border-radius:8px;padding:6px 8px;font-size:.8rem}
+.ri b{display:block;font-size:.95rem}.ri .st{color:var(--red);letter-spacing:1px}
+.ri small{display:block;color:var(--mut);line-height:1.35}.ri.me{outline:3px solid var(--gold);background:var(--sel)}
+.dt input[type=checkbox]{width:18px;height:18px;vertical-align:middle;margin-right:4px}
+.shr{display:flex;gap:6px;margin-top:14px}.shr button{flex:1;font:inherit;font-weight:700;padding:10px;border:0;border-radius:8px;background:var(--teal);color:#fff;cursor:pointer}
+.cg{margin-top:12px}.cg summary{cursor:pointer;font-weight:700;color:var(--head)}.cg li span{font-size:.88rem}
+.cfl{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
+.cfl button{font:inherit;font-size:.78rem;padding:4px 9px;border:1px solid var(--head);border-radius:12px;background:var(--paper);color:var(--head);cursor:pointer}
+.cfl button.on{background:var(--gold);border-color:var(--gold);color:#14213d;font-weight:700}
+.stl{display:block;font-size:.85rem;margin-bottom:8px;color:var(--mut)}.stl select{border:1px solid var(--line);padding:4px 8px}
+.fu{max-height:340px;overflow:auto}.ct{font-size:.7rem;color:var(--mut);margin-left:4px}
+.kg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.kg{grid-template-columns:1fr}}
+.kc{border:1px solid var(--line);background:var(--yel);border-radius:8px;padding:8px;font-size:.85rem}
+.kc b{display:block;margin-bottom:4px;color:var(--head)}
+.kc select,.kc input{width:100%;margin:2px 0;font:inherit;padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
+.kc button{width:100%;margin-top:3px;font:inherit;padding:6px;border:0;border-radius:6px;background:var(--teal);color:#fff;cursor:pointer}
+.kc small{display:block;color:var(--mut);margin-top:3px}
+.kt{width:100%;border-collapse:collapse;margin-top:10px;font-size:.84rem}
+.kt td,.kt th{border-bottom:1px solid var(--line);padding:5px 4px;text-align:left}.kt td:nth-child(2){white-space:nowrap;font-weight:700}
+.kbar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0 4px}.kbar i{display:block;height:100%;background:var(--gold)}
+.kv{font-weight:700;color:var(--head)}.kw{color:var(--red);font-size:.84rem}
+.wc{background:var(--yel);border:1px dashed var(--gold);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:.88rem;display:flex;gap:8px;align-items:center}
+.wc div{flex:1}.wc b{font-size:1.15rem;color:var(--head)}.wc em{color:var(--mut);font-style:normal;display:block;font-size:.82rem}
+.wc button{font:inherit;border:0;border-radius:8px;background:var(--teal);color:#fff;padding:8px 10px;cursor:pointer}
+.en{font-size:.82rem;color:var(--mut);margin-top:6px}
+#pcont{display:none}
+@media print{@page{size:A4;margin:10mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body.printing{background:#fff!important;padding:0}body.printing>*:not(#pcont){display:none!important}body.printing #pcont{display:block}
+.pm{page-break-after:always;color:#14213d}.pm header{display:flex;align-items:center;gap:10px;border-bottom:3px solid #f2a007;padding-bottom:6px;margin-bottom:6px}
+.pm header img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:3px solid #f2a007}.pm h1{font-size:26pt;color:#0f4c4a;margin:0}
+.pl1{font-weight:800;font-size:15pt}.pl1 em{color:#f2a007;font-style:normal}.pm p{margin:0;font-size:9pt;color:#555}.pm .hr{margin-left:auto;text-align:right}
+.pg{display:grid;grid-template-columns:repeat(7,1fr)}.pw{background:#0f4c4a;color:#fff;text-align:center;font-size:9pt;padding:2px}.pw:first-child{background:#c8102e}
+.pc{border:1px solid #b9c9c9;height:25mm;padding:1mm;display:flex;flex-direction:column;position:relative;background:#e4f0f3}.pc.z{background:#f4f4f4}
+.pc b{font-size:14pt;line-height:1.1}.pc.r b{color:#c8102e}.pc i{font-style:normal;font-size:7pt}.pc u{text-decoration:none;font-size:6.5pt;color:#c8102e;line-height:1.1}
+.pc s{position:absolute;right:1mm;top:1mm;font-size:6pt;text-decoration:none;color:#555}
+.pl{columns:2;font-size:8pt;margin:6px 0;padding-left:14px}.pm footer{font-size:7pt;color:#555;text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+ <button id="ph" title="अपनी फोटो चुनें" aria-label="अपनी फोटो चुनें">फोटो<br>लगाएँ</button>
+ <input type="file" id="pf" accept="image/*" hidden>
+ <div>
+  <svg class="logo" viewBox="0 0 200 44" role="img" aria-label="umeinworld"><circle cx="21" cy="22" r="16" fill="none" stroke="#f2a007" stroke-width="3"/><ellipse cx="21" cy="22" rx="7" ry="16" fill="none" stroke="#f2a007" stroke-width="2"/><path d="M5 22h32" stroke="#f2a007" stroke-width="2"/><text x="46" y="31" font-size="26" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">umein<tspan fill="#f2a007">world</tspan></text></svg>
+  <p id="ttl">पंचांग कैलेंडर 2027</p>
+ </div>
+ <div class="ctl"><select id="yr" aria-label="वर्ष"></select><select id="city" aria-label="शहर"></select><button class="tb" id="tb" aria-expanded="false">🎨 थीम / बैकअप</button><button class="sp" id="sp">🔊 बोलकर सुनाओ</button></div>
+</div>
+<div class="sb"><input id="q" type="search" placeholder="🔍 त्योहार खोजें — दिवाली, एकादशी, holi, eid…" aria-label="खोज"><button class="tb" id="td">📅 आज</button></div>
+<div class="sm" id="sm"></div>
+<div class="tp sr" id="sr" hidden></div>
+<div class="bn" id="bn" hidden></div>
+<div class="tp" id="tp" hidden><h4>रंग चुनिए</h4><div class="row" id="tc"></div><h4>पैटर्न चुनिए</h4><div class="row" id="tpt"></div><h4>डेटा बैकअप</h4><div class="row"><button class="pt" id="bk">💾 बैकअप डाउनलोड</button><button class="pt" id="rsb">📂 बैकअप लोड करें</button><input type="file" id="rf" accept=".json,application/json" hidden></div><h4>फ़ोन कैलेंडर / प्रिंट</h4><div class="row"><button class="pt" id="ic1">📅 मेरे जन्मदिन+नोट्स (.ics)</button><button class="pt" id="ic2">🪔 त्योहार+व्रत (.ics)</button><button class="pt" id="pry">🖨️ साल प्रिंट / PDF</button></div></div>
+<div class="main">
+ <div class="cal">
+  <div class="spiral"></div>
+  <div class="hd"><button id="pv" aria-label="पिछला महीना">‹</button><div class="mid" id="hd"></div><button id="nx" aria-label="अगला महीना">›</button></div>
+  <div id="page" class="page"></div>
+  <div class="chips" id="chips"></div>
+  <div class="fl" id="fl"></div>
+  <details class="rs" id="rs"><summary id="rsm"></summary><label>मेरी राशि: <select id="myr"></select></label><div class="rg" id="rg"></div><p class="note" style="color:var(--mut)">सूर्य के गोचर (अपनी राशि से भाव) के आधार पर सामान्य संकेत। इसमें निजी कुंडली, दशा या चंद्र गोचर शामिल नहीं है — केवल जानकारी/मनोरंजन हेतु।</p></details>
+  <details class="rs" id="km"><summary>💍 कुंडली मिलान — अष्टकूट गुण मिलान (36 गुण)</summary>
+   <p class="note" style="color:var(--mut)">चंद्र नक्षत्र और पद चुनिए। पता न हो तो जन्म तारीख-समय (भारतीय समय) डालकर "नक्षत्र निकालें" दबाइए।</p>
+   <div class="kg" id="kgrid"></div><div id="kr"></div>
+  </details>
+ </div>
+ <div class="aside"><div id="dt" class="dt"></div></div>
+</div>
+<p class="note">सूर्योदय, तिथि और नक्षत्र खगोलीय गणना (लाहिरी अयनांश) से निकाले गए हैं; सूर्योदय लगभग ±2 मिनट और तिथि-समाप्ति आधे घंटे तक अलग हो सकती है। व्रत-त्योहार की अंतिम तारीख छपे पंचांग से मिला लें।</p>
+</div>
+<div id="an" hidden role="dialog" aria-modal="true" aria-label="त्योहार एनिमेशन"><div class="ab"><canvas id="cv"></canvas><div id="at"></div><small>हार्दिक शुभकामनाएँ 🙏</small><small id="ae" style="color:#ffe08a;font-size:1.05rem"></small><div class="ac"><button id="ag">🔊 शुभकामना सुनिए</button><button id="age">🔊 English</button><button id="ax">✕ बंद करें</button></div></div></div>
+<div id="pcont"></div>
+<script>
+
+const R=Math.PI/180,n360=x=>((x%360)+360)%360,jdOf=(y,m,d)=>Date.UTC(y,m,d)/864e5+2440587.5;
+const sunLon=j=>{const T=(j-2451545)/36525,M=357.528+35999.05*T;return n360(280.46+36000.771*T+1.915*Math.sin(M*R)+.02*Math.sin(2*M*R))};
+const moonLon=j=>{const T=(j-2451545)/36525,s=(a,b)=>Math.sin((a+b*T)*R);return n360(218.316+481267.881*T+6.29*s(135,477198.87)-1.27*s(259.3,-413335.36)+.66*s(235.7,890534.22)+.21*s(269.9,954397.74)-.19*s(357.5,35999.05)-.11*s(186.5,966404.03))};
+const ayan=j=>23.857+.013969*((j-2451545)/365.25),sid=(f,j)=>n360(f(j)-ayan(j)),elong=j=>n360(moonLon(j)-sunLon(j));
+const wrap=x=>((x%360)+540)%360-180;
+function solve(j,tg){let t=j;for(let i=0;i<8;i++)t+=wrap(tg-elong(t))/12.19;return t}
+function sunTimes(y,m,d,la,lo){const doy=Math.round((Date.UTC(y,m,d)-Date.UTC(y,0,0))/864e5);
+ const f=h=>{const g=2*Math.PI/365*(doy-1+(h-12)/24),c=Math.cos,s=Math.sin;
+  const eq=229.18*(.000075+.001868*c(g)-.032077*s(g)-.014615*c(2*g)-.040849*s(2*g));
+  const de=.006918-.399912*c(g)+.070257*s(g)-.006758*c(2*g)+.000907*s(2*g)-.002697*c(3*g)+.00148*s(3*g);
+  const ha=Math.acos(c(90.833*R)/(c(la*R)*c(de))-Math.tan(la*R)*Math.tan(de))/R;
+  return[720-4*(lo+ha)-eq+330,720-4*(lo-ha)-eq+330]};
+ return[f(6)[0],f(18)[1]]}
+const TN=["प्रतिपदा","द्वितीया","तृतीया","चतुर्थी","पंचमी","षष्ठी","सप्तमी","अष्टमी","नवमी","दशमी","एकादशी","द्वादशी","त्रयोदशी","चतुर्दशी","पूर्णिमा"];
+const NK=["अश्विनी","भरणी","कृत्तिका","रोहिणी","मृगशिरा","आर्द्रा","पुनर्वसु","पुष्य","आश्लेषा","मघा","पूर्वा फाल्गुनी","उत्तरा फाल्गुनी","हस्त","चित्रा","स्वाती","विशाखा","अनुराधा","ज्येष्ठा","मूल","पूर्वाषाढ़ा","उत्तराषाढ़ा","श्रवण","धनिष्ठा","शतभिषा","पूर्वा भाद्रपद","उत्तरा भाद्रपद","रेवती"];
+const HM=["चैत्र","वैशाख","ज्येष्ठ","आषाढ़","श्रावण","भाद्रपद","आश्विन","कार्तिक","मार्गशीर्ष","पौष","माघ","फाल्गुन"];
+const RS=["मेष","वृष","मिथुन","कर्क","सिंह","कन्या","तुला","वृश्चिक","धनु","मकर","कुंभ","मीन"];
+const tName=t=>t==30?"अमावस्या":TN[(t-1)%15];
+/* नियत तारीख: [दिन,महीना,नाम,एनिमेशन,श्रेणी(hn/in/jn/bd/is/xt/sk/ps/st),राज्य] */
+const FD=[
+[1,1,"नववर्ष","confetti"],[4,1,"विश्व ब्रेल दिवस","","in"],[5,1,"गुरु गोबिंद सिंह जयंती (नानकशाही)","","sk"],[6,1,"एपिफेनी","","xt"],[9,1,"प्रवासी भारतीय दिवस","","in"],[10,1,"विश्व हिंदी दिवस","","in"],[12,1,"राष्ट्रीय युवा दिवस (विवेकानंद जयंती)","","in"],
+[13,1,"लोहड़ी","fire","st","पंजाब/हरियाणा/हिमाचल प्रदेश/दिल्ली"],[14,1,"उत्तरायण (पतंग उत्सव)","kite","st","गुजरात"],[14,1,"माघ बिहू (भोगाली)","fire","st","असम"],[14,1,"घुघुतिया / उत्तरायणी","","st","उत्तराखंड"],[14,1,"भोगी / संक्रांति","fire","st","आंध्र प्रदेश/तेलंगाना/तमिलनाडु"],[14,1,"खिचड़ी पर्व","","st","उत्तर प्रदेश/बिहार"],[14,1,"माघी (मुक्तसर मेला)","","sk","पंजाब"],
+[15,1,"थाई पोंगल","harvest","st","तमिलनाडु"],[15,1,"थल सेना दिवस","","in"],[16,1,"मट्टू पोंगल","harvest","st","तमिलनाडु"],[17,1,"कानुम पोंगल","","st","तमिलनाडु"],[21,1,"राज्य स्थापना दिवस","","st","मणिपुर/मेघालय/त्रिपुरा"],[24,1,"उत्तर प्रदेश स्थापना दिवस","","st","उत्तर प्रदेश"],[24,1,"राष्ट्रीय बालिका दिवस","","in"],[24,1,"अंतर्राष्ट्रीय शिक्षा दिवस","","in"],[25,1,"राष्ट्रीय मतदाता दिवस","","in"],[26,1,"गणतंत्र दिवस","flag"],[23,1,"नेताजी जयंती"],[30,1,"शहीद दिवस (गांधी पुण्यतिथि)","","in"],
+[2,2,"विश्व आर्द्रभूमि दिवस","","in"],[3,2,"मेरु त्रयोदशी","","jn"],[4,2,"विश्व कैंसर दिवस","","in"],[9,2,"रमज़ान के रोज़े शुरू*","eid","is"],[9,2,"श्रोव ट्यूज़डे / कार्निवल","","xt","गोवा"],[10,2,"ऐश वेडनसडे (लेंट आरंभ)","","xt"],[13,2,"विश्व रेडियो दिवस","","in"],[14,2,"वैलेंटाइन डे","love","in"],[15,2,"निर्वाण दिवस (महायान बौद्ध)","","bd"],[19,2,"शिवाजी जयंती","","st","महाराष्ट्र"],[20,2,"गुरु रविदास जयंती","","sk"],[20,2,"राज्य स्थापना दिवस","","st","अरुणाचल प्रदेश/मिज़ोरम"],[21,2,"अंतर्राष्ट्रीय मातृभाषा दिवस","","in"],[28,2,"राष्ट्रीय विज्ञान दिवस","","in"],
+[2,3,"दयानंद सरस्वती जयंती"],[3,3,"विश्व वन्यजीव दिवस","","in"],[4,3,"राष्ट्रीय सुरक्षा दिवस","","in"],[5,3,"जुमत-उल-विदा*","","is"],[8,3,"अंतर्राष्ट्रीय महिला दिवस","flowers","in"],[10,3,"ईद-उल-फ़ित्र*","eid","is"],[14,3,"पाई दिवस","","in"],[15,3,"विश्व उपभोक्ता अधिकार दिवस","","in"],[20,3,"अंतर्राष्ट्रीय खुशी दिवस","","in"],[21,3,"नवरोज़ (जमशेदी)","fire","ps"],[21,3,"विश्व वानिकी दिवस","","in"],[21,3,"पाम संडे","","xt"],[22,3,"विश्व जल दिवस","","in"],[22,3,"बिहार दिवस","","st","बिहार"],[23,3,"शहीद दिवस (भगत सिंह)","","in"],[23,3,"विश्व मौसम विज्ञान दिवस","","in"],[24,3,"विश्व क्षय रोग दिवस","","in"],[25,3,"मौंडी थर्सडे","","xt"],[26,3,"गुड फ्राइडे","","xt"],[27,3,"विश्व रंगमंच दिवस","","in"],[27,3,"अर्थ ऑवर","","in"],[28,3,"ईस्टर","flowers","xt"],[29,3,"वर्षीतप आरंभ","","jn"],[30,3,"राजस्थान दिवस","","st","राजस्थान"],
+[1,4,"उत्कल दिवस (ओडिशा स्थापना)","","st","ओडिशा"],[1,4,"अप्रैल फूल दिवस","","in"],[2,4,"विश्व ऑटिज़्म जागरूकता दिवस","","in"],[7,4,"विश्व स्वास्थ्य दिवस","","in"],[12,4,"चैत्र नवपद ओली आरंभ","","jn"],[14,4,"बैसाखी (खालसा सृजन दिवस)","harvest","sk"],[14,4,"बैसाखी","harvest","st","पंजाब/हरियाणा"],[14,4,"पुथंडु (तमिल नववर्ष)","","st","तमिलनाडु"],[14,4,"विशु","flowers","st","केरल"],[14,4,"महा विषुव (पणा) संक्रांति","","st","ओडिशा"],[14,4,"बिखौती","","st","उत्तराखंड"],[14,4,"अंबेडकर जयंती","","bd"],[15,4,"पोइला बोइशाख (बंगाली नववर्ष)","","st","पश्चिम बंगाल/त्रिपुरा"],[15,4,"बोहाग बिहू (रोंगाली)","fire","st","असम"],[15,4,"हिमाचल दिवस","","st","हिमाचल प्रदेश"],[18,4,"विश्व धरोहर दिवस","","in"],[20,4,"चैत्र नवपद ओली समाप्त","","jn"],[21,4,"सिविल सेवा दिवस","","in"],[22,4,"पृथ्वी दिवस","earth","in"],[23,4,"विश्व पुस्तक दिवस","","in"],[24,4,"पंचायती राज दिवस","","in"],[25,4,"विश्व मलेरिया दिवस","","in"],
+[1,5,"मज़दूर दिवस (श्रमिक दिवस)","","in"],[1,5,"राज्य स्थापना दिवस","","st","महाराष्ट्र/गुजरात"],[3,5,"विश्व प्रेस स्वतंत्रता दिवस","","in"],[6,5,"असेंशन डे","","xt"],[8,5,"विश्व रेड क्रॉस / थैलेसीमिया दिवस","","in"],[9,5,"टैगोर जयंती (25 बैशाख)","","st","पश्चिम बंगाल"],[12,5,"अंतर्राष्ट्रीय नर्स दिवस","","in"],[15,5,"अंतर्राष्ट्रीय परिवार दिवस","","in"],[16,5,"पेंटेकोस्ट","","xt"],[16,5,"सिक्किम दिवस","","st","सिक्किम"],[17,5,"ईद-उल-अज़हा (बकरीद)*","eid","is"],[17,5,"विश्व उच्च रक्तचाप दिवस","","in"],[18,5,"अंतर्राष्ट्रीय संग्रहालय दिवस","","in"],[21,5,"अंतर्राष्ट्रीय चाय दिवस","","in"],[22,5,"अंतर्राष्ट्रीय जैव विविधता दिवस","","in"],[30,5,"गोवा स्थापना दिवस","","st","गोवा"],[31,5,"विश्व तंबाकू निषेध दिवस","","in"],
+[1,6,"वैश्विक अभिभावक दिवस","","in"],[2,6,"तेलंगाना स्थापना दिवस","","st","तेलंगाना"],[3,6,"विश्व साइकिल दिवस","","in"],[5,6,"विश्व पर्यावरण दिवस","earth","in"],[7,6,"इस्लामी नववर्ष (1 मुहर्रम)*","","is"],[8,6,"विश्व महासागर दिवस","","in"],[12,6,"बाल श्रम निषेध दिवस","","in"],[14,6,"विश्व रक्तदाता दिवस","","in"],[15,6,"कैंची धाम स्थापना दिवस","","st","उत्तराखंड"],[16,6,"मुहर्रम (आशूरा)*","","is"],[16,6,"गुरु अर्जन देव शहीदी दिवस","","sk"],[20,6,"विश्व शरणार्थी दिवस","","in"],[20,6,"पश्चिमबंग दिवस","","st","पश्चिम बंगाल"],[21,6,"अंतर्राष्ट्रीय योग दिवस","yoga","in"],[21,6,"विश्व संगीत दिवस","","in"],[24,6,"साओ जोआओ (सेंट जॉन) उत्सव","","xt","गोवा"],[26,6,"अंतर्राष्ट्रीय नशा-निषेध दिवस","","in"],
+[1,7,"राष्ट्रीय चिकित्सक दिवस","","in"],[3,7,"सेंट थॉमस दिवस (दुक्राना)","","xt","केरल"],[11,7,"विश्व जनसंख्या दिवस","","in"],[18,7,"नेल्सन मंडेला दिवस","","in"],[18,7,"तमिलनाडु दिवस","","st","तमिलनाडु"],[26,7,"कारगिल विजय दिवस","","in"],[26,7,"चेहल्लुम (अरबईन)*","","is"],[28,7,"विश्व हेपेटाइटिस दिवस","","in"],[29,7,"अंतर्राष्ट्रीय बाघ दिवस","","in"],[30,7,"अंतर्राष्ट्रीय मित्रता दिवस (UN)","friend","in"],
+[6,8,"हिरोशिमा दिवस","","in"],[7,8,"राष्ट्रीय हथकरघा दिवस","","in"],[9,8,"भारत छोड़ो आंदोलन दिवस","","in"],[12,8,"अंतर्राष्ट्रीय युवा दिवस","","in"],[12,8,"विश्व हाथी दिवस","","in"],[13,8,"विश्व अंगदान दिवस","","in"],[15,8,"स्वतंत्रता दिवस","flag"],[15,8,"ईद-ए-मिलाद (मिलाद-उन-नबी)*","eid","is"],[15,8,"पारसी नववर्ष (पतेती)","fire","ps"],[15,8,"मरियम स्वर्गारोहण (असम्प्शन)","","xt","गोवा/केरल"],[19,8,"विश्व फोटोग्राफी दिवस","","in"],[20,8,"सद्भावना दिवस","","in"],[21,8,"विश्व वरिष्ठ नागरिक दिवस","","in"],[23,8,"राष्ट्रीय अंतरिक्ष दिवस","","in"],[25,8,"जन्माष्टमी (वैष्णव)","krishna"],[28,8,"पर्युषण पर्व आरंभ (श्वेतांबर)","","jn"],[29,8,"राष्ट्रीय खेल दिवस","","in"],[29,8,"वेलंकन्नी उत्सव आरंभ","","xt","तमिलनाडु"],
+[4,9,"संवत्सरी (श्वेतांबर जैन)","","jn"],[5,9,"दसलक्षण पर्व आरंभ (दिगंबर)","","jn"],[5,9,"शिक्षक दिवस"],[8,9,"अंतर्राष्ट्रीय साक्षरता दिवस","","in"],[8,9,"माता मरियम जन्मोत्सव","","xt"],[12,9,"ओणम (थिरुवोणम)","flowers","st","केरल"],[14,9,"हिंदी दिवस","","in"],[14,9,"दसलक्षण पर्व समाप्त","","jn"],[15,9,"अभियंता दिवस","","in"],[16,9,"विश्व ओज़ोन दिवस","","in"],[17,9,"विश्वकर्मा पूजा","","st","पश्चिम बंगाल/बिहार/झारखंड/ओडिशा/उत्तर प्रदेश"],[21,9,"अंतर्राष्ट्रीय शांति दिवस","","in"],[25,9,"अंत्योदय दिवस","","in"],[27,9,"विश्व पर्यटन दिवस","","in"],[29,9,"विश्व हृदय दिवस","","in"],
+[1,10,"अंतर्राष्ट्रीय वृद्धजन दिवस","","in"],[2,10,"गांधी जयंती","flag"],[2,10,"अंतर्राष्ट्रीय अहिंसा दिवस","","in"],[4,10,"विश्व पशु दिवस","","in"],[5,10,"विश्व शिक्षक दिवस","","in"],[8,10,"वायु सेना दिवस","","in"],[9,10,"विश्व डाक दिवस","","in"],[10,10,"विश्व मानसिक स्वास्थ्य दिवस","","in"],[11,10,"अंतर्राष्ट्रीय बालिका दिवस","","in"],[14,10,"धम्मचक्र प्रवर्तन दिवस (14 अक्तूबर 1956)","","bd"],[15,10,"विश्व हाथ धुलाई दिवस","","in"],[15,10,"विश्व छात्र दिवस (कलाम जयंती)","","in"],[16,10,"विश्व खाद्य दिवस","","in"],[17,10,"अंतर्राष्ट्रीय गरीबी उन्मूलन दिवस","","in"],[24,10,"संयुक्त राष्ट्र दिवस","","in"],[31,10,"राष्ट्रीय एकता दिवस","","in"],[31,10,"हैलोवीन","","in"],
+[1,11,"ऑल सेंट्स डे","","xt"],[1,11,"राज्य स्थापना दिवस","","st","कर्नाटक/केरल/मध्य प्रदेश/छत्तीसगढ़/हरियाणा/पंजाब/आंध्र प्रदेश"],[1,11,"कन्नड़ राज्योत्सव","","st","कर्नाटक"],[2,11,"ऑल सोल्स डे","","xt"],[9,11,"उत्तराखंड स्थापना दिवस","","st","उत्तराखंड"],[14,11,"बाल दिवस"],[14,11,"विश्व मधुमेह दिवस","","in"],[15,11,"झारखंड स्थापना दिवस","","st","झारखंड"],[19,11,"विश्व शौचालय दिवस","","in"],[19,11,"अंतर्राष्ट्रीय पुरुष दिवस","","in"],[24,11,"गुरु तेग़ बहादुर शहीदी दिवस","","sk"],[26,11,"संविधान दिवस","","in"],[28,11,"एडवेंट रविवार","","xt"],
+[1,12,"विश्व एड्स दिवस","","in"],[1,12,"नागालैंड दिवस / हॉर्नबिल उत्सव आरंभ","","st","नागालैंड"],[3,12,"अंतर्राष्ट्रीय दिव्यांग दिवस","","in"],[3,12,"सेंट फ्रांसिस ज़ेवियर पर्व","","xt","गोवा"],[4,12,"नौसेना दिवस","","in"],[6,12,"महापरिनिर्वाण दिवस (अंबेडकर)","","bd"],[7,12,"सशस्त्र सेना झंडा दिवस","","in"],[8,12,"बोधि दिवस","lotus","bd"],[10,12,"मानवाधिकार दिवस","","in"],[12,12,"हज़रत अली जन्मदिन*","","is"],[16,12,"विजय दिवस","","in"],[18,12,"अल्पसंख्यक अधिकार दिवस","","in"],[19,12,"गोवा मुक्ति दिवस","","st","गोवा"],[23,12,"किसान दिवस","","in"],[24,12,"क्रिसमस ईव","snow","xt"],[24,12,"राष्ट्रीय उपभोक्ता दिवस","","in"],[25,12,"क्रिसमस","snow","xt"],[25,12,"सुशासन दिवस","","in"],[26,12,"वीर बाल दिवस","","sk"],[31,12,"नववर्ष की पूर्व संध्या","confetti","in"]];
+const FIX={};for(const[d,m,n,k,c,st]of FD)(FIX[d+"-"+m]=FIX[d+"-"+m]||[]).push({n,k:k||"",c:c||"hn",s:st||""});
+/* हर महीने के n-वें वार वाले दिवस: [महीना(0-11),वार(0=रवि),से,तक,नाम,श्रेणी,एनिमेशन] */
+const NW=[[4,0,8,14,"मदर्स डे (मातृ दिवस)","in","flowers"],[5,0,15,21,"फादर्स डे (पितृ दिवस)","in",""],[7,0,1,7,"फ्रेंडशिप डे (मित्रता दिवस)","in","friend"],[8,0,8,14,"ग्रैंडपैरेंट्स डे","in",""],[8,0,22,28,"डॉटर्स डे (बेटी दिवस)","in",""],[2,4,8,14,"विश्व किडनी दिवस","in",""],[9,4,8,14,"विश्व दृष्टि दिवस","in",""],[0,0,25,31,"विश्व कुष्ठ रोग दिवस","in",""],[10,0,27,30,"एडवेंट रविवार","xt",""],[11,0,1,3,"एडवेंट रविवार","xt",""]];
+/* तिथि वाले: [हिंदी मास(अमांत),तिथि,नाम,एनिमेशन,समय(0 सूर्योदय/1 प्रदोष/2 मध्यरात्रि/3 अपराह्न),+दिन,श्रेणी,राज्य] */
+const FR=[
+[0,1,"चैत्र नवरात्रि आरंभ · हिंदू नववर्ष","confetti"],[0,1,"उगादि","confetti",,,"st","कर्नाटक/आंध्र प्रदेश/तेलंगाना"],[0,1,"गुड़ी पड़वा","confetti",,,"st","महाराष्ट्र/गोवा"],[0,1,"चेइराओबा (मणिपुरी नववर्ष)","",,,"st","मणिपुर"],[0,3,"गणगौर","flowers",,,"st","राजस्थान/मध्य प्रदेश"],[0,3,"सरहुल","flowers",,,"st","झारखंड"],[0,9,"राम नवमी","ram"],[0,13,"महावीर जयंती","lotus",,,"jn"],[0,15,"हनुमान जयंती","ram"],
+[1,3,"अक्षय तृतीया","diya"],[1,3,"वर्षीतप पारणा","",,,"jn"],[1,15,"बुद्ध पूर्णिमा (वेसाक)","lotus",,,"bd"],[2,10,"गंगा दशहरा","water"],
+[3,2,"जगन्नाथ रथ यात्रा","flowers",,,"st","ओडिशा/पश्चिम बंगाल/गुजरात"],[3,10,"बाहुड़ा यात्रा","",,,"st","ओडिशा"],[3,11,"देवशयनी एकादशी",""],[3,15,"गुरु पूर्णिमा","moon"],[3,15,"आषाढ़ पूर्णिमा — धम्म दिवस (असल्ह पूजा)","",,,"bd"],[3,16,"वर्षावास (वस्सा) आरंभ","",,,"bd"],
+[4,3,"हरियाली तीज","flowers"],[4,5,"नाग पंचमी","flowers"],[4,15,"रक्षा बंधन","rakhi"],[4,15,"नारळी पौर्णिमा","",,,"st","महाराष्ट्र/गोवा"],[4,15,"बग्वाल मेला (देवीधुरा)","",,,"st","उत्तराखंड"],[4,18,"कजरी तीज","flowers",,,"st","उत्तर प्रदेश/बिहार/राजस्थान/मध्य प्रदेश"],[4,23,"जन्माष्टमी (स्मार्त)","krishna",2],[4,30,"पोळा (बैल पोळा)","",,,"st","महाराष्ट्र"],
+[5,3,"हरतालिका तीज","flowers"],[5,4,"गणेश चतुर्थी","ganesh"],[5,5,"नुआखाई","harvest",,,"st","ओडिशा/छत्तीसगढ़"],[5,8,"राधा अष्टमी",""],[5,8,"नंदा अष्टमी (नंदा देवी मेला)","",,,"st","उत्तराखंड"],[5,11,"करमा पूजा","flowers",,,"st","झारखंड/छत्तीसगढ़/ओडिशा"],[5,14,"अनंत चतुर्दशी","ganesh"],[5,14,"गणेश विसर्जन","ganesh",,,"st","महाराष्ट्र/गोवा/कर्नाटक/तेलंगाना"],[5,16,"पितृ पक्ष आरंभ",""],[5,30,"सर्वपितृ अमावस्या",""],[5,30,"बतुकम्मा आरंभ (एंगिली पूलू)","flowers",,,"st","तेलंगाना"],
+[6,1,"शारदीय नवरात्रि आरंभ","durga"],[6,1,"नवरात्रि गरबा आरंभ","durga",,,"st","गुजरात"],[6,6,"दुर्गा पूजा — षष्ठी (बोधन)","durga",,,"st","पश्चिम बंगाल/ओडिशा/असम/त्रिपुरा"],[6,7,"दुर्गा पूजा — महा सप्तमी","durga",,,"st","पश्चिम बंगाल/ओडिशा/असम/त्रिपुरा"],[6,7,"आश्विन नवपद ओली आरंभ","",,,"jn"],[6,8,"दुर्गा अष्टमी","durga"],[6,9,"महा नवमी","durga"],[6,9,"आयुध पूजा / सरस्वती पूजा","",,,"st","कर्नाटक/तमिलनाडु/केरल/आंध्र प्रदेश/तेलंगाना"],[6,9,"सद्दुला बतुकम्मा","flowers",,,"st","तेलंगाना"],
+[6,10,"विजयादशमी (दशहरा)","dussehra",3],[6,10,"बिजया दशमी / सिंदूर खेला","durga",3,,"st","पश्चिम बंगाल/ओडिशा/असम"],[6,10,"मैसूर दशहरा / कुल्लू दशहरा","dussehra",3,,"st","कर्नाटक/हिमाचल प्रदेश"],[6,10,"अशोक विजयादशमी / धम्मचक्र प्रवर्तन (नागपुर)","",3,,"bd"],
+[6,15,"शरद पूर्णिमा","moon",1],[6,15,"वर्षावास समाप्ति / प्रवारणा","",,,"bd"],[6,15,"कोजागरी लक्ष्मी पूजा","moon",1,,"st","पश्चिम बंगाल/ओडिशा/असम"],[6,15,"वाल्मीकि जयंती","",1],[6,19,"करवा चौथ","karwa",1],[6,23,"अहोई अष्टमी","diya"],[6,28,"धनतेरस","diwali",1],[6,29,"नरक चतुर्दशी (छोटी दिवाली)","diwali"],
+[6,30,"दीपावली (लक्ष्मी पूजा)","diwali",1],[6,30,"वीर निर्वाण दिवस (भगवान महावीर मोक्ष)","diya",1,,"jn"],[6,30,"बंदी छोड़ दिवस","diya",1,,"sk"],[6,30,"काली पूजा","diwali",1,,"st","पश्चिम बंगाल/ओडिशा/असम"],
+[7,1,"गोवर्धन पूजा","diwali"],[7,1,"गुजराती नववर्ष (बेस्तु वर्ष)","diwali",,,"st","गुजरात"],[7,1,"जैन नववर्ष (वीर निर्वाण संवत् 2554)","",,,"jn"],[7,2,"भाई दूज","rakhi"],[7,2,"भाई फोंटा","",,,"st","पश्चिम बंगाल"],[7,5,"ज्ञान पंचमी (जैन)","",,,"jn"],[7,5,"लाभ पंचम","",,,"st","गुजरात"],[7,6,"छठ पूजा","chhath",1],[7,9,"जगद्धात्री पूजा","",,,"st","पश्चिम बंगाल"],
+[7,11,"देवउठनी एकादशी","diya"],[7,11,"इगास-बग्वाल (बूढ़ी दिवाली) — दिवाली के 11 दिन बाद","diwali",,,"st","उत्तराखंड"],[7,12,"तुलसी विवाह","flowers"],[7,15,"कार्तिक पूर्णिमा · देव दीपावली","diwali"],[7,15,"गुरु नानक जयंती (गुरुपर्व)","moon",,,"sk"],[7,15,"कार्तिक पूर्णिमा (पालीताणा यात्रा)","",,,"jn"],[7,15,"बोइत बंदना (कटक बाली यात्रा)","water",,,"st","ओडिशा"],[7,15,"पुष्कर मेला (समापन)","",,,"st","राजस्थान"],[7,15,"सोनपुर मेला (कार्तिक पूर्णिमा स्नान)","",,,"st","बिहार"],
+[8,11,"गीता जयंती (मोक्षदा एकादशी)",""],[8,11,"मौन एकादशी","",,,"jn"],[9,7,"गुरु गोबिंद सिंह जन्म (तिथि)","",,,"sk"],[9,11,"वैकुंठ एकादशी","",,,"st","तमिलनाडु/आंध्र प्रदेश/तेलंगाना/केरल"],
+[10,5,"वसंत पंचमी","basant"],[10,5,"सरस्वती पूजा","basant",,,"st","पश्चिम बंगाल/ओडिशा/बिहार/त्रिपुरा"],[10,15,"माघ पूर्णिमा","moon"],[10,15,"माघ पूजा (संघ दिवस)","",,,"bd"],[10,29,"महाशिवरात्रि","shiv",2],
+[11,15,"होलिका दहन","fire"],[11,15,"होली (धुलेंडी)","holi",0,1],[11,15,"डोल जात्रा","holi",0,1,"st","पश्चिम बंगाल/ओडिशा"],[11,15,"होला मोहल्ला","",0,1,"sk","पंजाब"],[11,20,"रंग पंचमी","holi",0,,"st","महाराष्ट्र/मध्य प्रदेश"]];
+const YGN=["विष्कुम्भ","प्रीति","आयुष्मान","सौभाग्य","शोभन","अतिगण्ड","सुकर्मा","धृति","शूल","गण्ड","वृद्धि","ध्रुव","व्याघात","हर्षण","वज्र","सिद्धि","व्यतीपात","वरीयान","परिघ","शिव","सिद्ध","साध्य","शुभ","शुक्ल","ब्रह्म","ऐन्द्र","वैधृति"],
+SV=[[0,7,11,12,18,20,25],[3,4,7,16,21],[0,2,8,11,15,25],[2,3,4,12,16],[0,6,7,16,26],[0,6,16,21,26],[3,14,21]],AMS=[12,4,0,16,7,26,21],
+XM=/श्रोव|ऐश वेडनसडे|पाम संडे|मौंडी|गुड फ्राइडे|ईस्टर|असेंशन|पेंटेकोस्ट|एडवेंट/,Y27=/\*|वर्षीतप आरंभ|नवपद ओली|पर्युषण|संवत्सरी|दसलक्षण|मेरु त्रयोदशी|ओणम|वैष्णव|वेलंकन्नी/;
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return Date.UTC(y,mo-1,da)}
+function info(y,m,d,la,lo){
+ const[sr,ss]=sunTimes(y,m,d,la,lo),L=jdOf(y,m,d)-5.5/24,jd=L+sr/1440,e=elong(jd),t=Math.floor(e/12)+1;
+ const end=solve(jd,t*12),nk=Math.floor(sid(moonLon,jd)/(360/27));
+ let nm=jd-e/12.19;for(let i=0;i<4;i++)nm+=wrap(0-elong(nm))/12.19;
+ const am=(Math.floor(sid(sunLon,nm)/30)+1)%12,pm=(am+(t>15?1:0))%12;
+ const r0=Math.floor(sid(sunLon,L)/30),r1=Math.floor(sid(sunLon,L+1)/30);
+ const tags=[];
+ if(t==11||t==26)tags.push("एकादशी व्रत");if(t==13||t==28)tags.push("प्रदोष व्रत");
+ if(t==15)tags.push("पूर्णिमा");if(t==30)tags.push("अमावस्या");
+ if(t==19)tags.push("संकष्टी चतुर्थी");if(t==4)tags.push("विनायक चतुर्थी");if(t==29)tags.push("मासिक शिवरात्रि");
+ if(r0!=r1&&r1!=9&&r1!=0)tags.push(RS[r1]+" संक्रांति");
+ const ref=[sr,ss+30,1410,sr+(ss-sr)*.65],tR=(md,dd)=>Math.floor(elong(jdOf(y,m,dd)-5.5/24+ref[md]/1440)/12)+1,fs=[],w0=new Date(Date.UTC(y,m,d)).getUTCDay();
+ for(const[a,tt,n,k,md=0,off=0,c="hn",st=""]of FR){if(a!=am)continue;const cu=tR(md,d-off),q=tR(md,d-off-1),pr=tt==1?30:tt-1,nx=tt==30?1:tt+1;if((cu==tt&&q!=tt)||(q==pr&&cu==nx))fs.push({n:n.replace("2554",y+527),k:k||"",c,s:st})}
+ for(const f of FIX[d+"-"+(m+1)]||[])if(!XM.test(f.n)&&(y==2027||!Y27.test(f.n)))fs.push(f);
+ for(const[mm,w,lo2,hi,n,c,k]of NW)if(m==mm&&w0==w&&d>=lo2&&d<=hi)fs.push({n,k:k||"",c,s:""});
+ const eo=Math.round((Date.UTC(y,m,d)-easter(y))/864e5),EC={"-47":["श्रोव ट्यूज़डे / कार्निवल","","गोवा"],"-46":["ऐश वेडनसडे (लेंट आरंभ)","",""],"-7":["पाम संडे","",""],"-3":["मौंडी थर्सडे","",""],"-2":["गुड फ्राइडे","",""],"0":["ईस्टर","flowers",""],"39":["असेंशन डे","",""],"49":["पेंटेकोस्ट","",""]}[eo];if(EC)fs.push({n:EC[0],k:EC[1],c:"xt",s:EC[2]});
+ if(r0!=r1){const R={9:["मकर संक्रांति · पोंगल","kite","hn",""],11:["फूलदेई (मीन संक्रांति)","flowers","st","उत्तराखंड"],3:["हरेला (कर्क संक्रांति)","flowers","st","उत्तराखंड"],4:["घी संक्रांति (ओलगिया)","","st","उत्तराखंड"],2:["राजा पर्व (मिथुन संक्रांति)","","st","ओडिशा"]}[r1];if(R)fs.push({n:R[0],k:R[1],c:R[2],s:R[3]})}
+ const P2=f=>f.c=="in"?2:f.c=="st"?1:0;fs.sort((a,b)=>P2(a)-P2(b));
+ const ln=ss-sr,pt=ln/8,wd=new Date(Date.UTC(y,m,d)).getUTCDay(),RKI=[8,2,7,5,6,4,3][wd];
+ const mL=sid(moonLon,jd),sL=sid(sunLon,jd),yo=Math.floor(n360(mL+sL)/(360/27)),jdS=L+ss/1440,kI=j=>Math.floor(elong(j)/6),k1=kI(jd),k2=kI(jdS),isV=k=>k>=1&&k<=56&&(k-1)%7==6,
+ kn=k=>k==0?"किंस्तुघ्न":k>=57?["शकुनि","चतुष्पद","नाग"][k-57]:["बव","बालव","कौलव","तैतिल","गर","वणिज","विष्टि (भद्रा)"][(k-1)%7],
+ bh=[...new Set([k1,k2])].filter(isV).map(k=>[solve(jd,k*6),solve(jd,(k+1)*6)]),pan=mL>=283.3333||sid(moonLon,jdS)>=283.3333,sh=[];
+ if(SV[wd].includes(nk))sh.push("सर्वार्थ सिद्धि योग");if(AMS[wd]==nk)sh.push("अमृत सिद्धि योग");if(nk==7&&wd==0)sh.push("रवि पुष्य योग");if(nk==7&&wd==4)sh.push("गुरु पुष्य योग");
+ const sam=(m<=3&&am>=8)?y+56:y+57;
+ return{d,sr,ss,t,end,nk,am,pm,tags,fs,sam,wd,yo,kr:[kn(k1),k1==k2?null:kn(k2)],bh,pan,cr:Math.floor(mL/30),sh,rk:[sr+(RKI-1)*pt,sr+RKI*pt],ab:[sr+ln*7/15,sr+ln*8/15]}}
+
+/* ===== UI ===== */
+const THM=[["पारंपरिक",{ink:"#14213d",teal:"#0f4c4a",head:"#0f4c4a",deep:"#0a3331",gold:"#f2a007",red:"#c8102e",blue:"#e4f0f3",yel:"#fff6d6",line:"#b9c9c9",sel:"#fde2e4",paper:"#ffffff",mut:"#555555",soft:"#f3f7f6",zero:"#eef2ee"}],
+["केसरिया",{ink:"#3b1308",teal:"#9a3412",head:"#9a3412",deep:"#4a1d0a",gold:"#ffb000",red:"#b3001b",blue:"#ffe6c7",yel:"#fff6dc",line:"#e2c4a0",sel:"#ffd9d0",paper:"#fffaf2",mut:"#6b4a35",soft:"#fff1de",zero:"#f6ece0"}],
+["गुलाबी",{ink:"#3b0a24",teal:"#9d174d",head:"#9d174d",deep:"#4c0d2a",gold:"#ffb703",red:"#c1121f",blue:"#fde2ec",yel:"#fff1e0",line:"#e6b8c8",sel:"#ffd6e0",paper:"#fffafc",mut:"#6b3a50",soft:"#fdeef4",zero:"#f7ebf0"}],
+["हरा",{ink:"#0f2a1a",teal:"#166534",head:"#166534",deep:"#0b3d20",gold:"#fbbf24",red:"#b91c1c",blue:"#dcfce7",yel:"#fefce8",line:"#b7d7c0",sel:"#fee2e2",paper:"#fbfffc",mut:"#3f5f4c",soft:"#effaf2",zero:"#edf4ee"}],
+["नीला",{ink:"#0f1f4d",teal:"#1e40af",head:"#1e40af",deep:"#0f1f4d",gold:"#fbbf24",red:"#c81e1e",blue:"#dbeafe",yel:"#fef9c3",line:"#b6c6e6",sel:"#fde2e4",paper:"#fbfdff",mut:"#475a85",soft:"#eef4ff",zero:"#eceff7"}],
+["रात्रि",{ink:"#e8eefc",teal:"#1f6f6b",head:"#5eead4",deep:"#05080f",gold:"#ffc53d",red:"#ff7a8c",blue:"#1b2433",yel:"#232d40",line:"#37435a",sel:"#4a2230",paper:"#121826",mut:"#9aa7bd",soft:"#182033",zero:"#0f1522"}]];
+const W1="rgba(255,255,255,";
+const PAT=[["सादा","none"],["बिंदी",`radial-gradient(${W1}.14) 1.5px,transparent 2px) 0 0/22px 22px`],["धारियाँ",`repeating-linear-gradient(45deg,${W1}.08) 0 10px,transparent 10px 20px)`],["जाली",`linear-gradient(${W1}.08) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,${W1}.08) 1px,transparent 1px) 0 0/24px 24px`],["रंगोली",`radial-gradient(circle,transparent 0 6px,${W1}.12) 7px 8px,transparent 9px 15px,${W1}.12) 16px 17px,transparent 18px) 0 0/52px 52px`]];
+let ti=0,pi=0;
+try{ti=+localStorage.getItem("pc_t")||0;pi=+localStorage.getItem("pc_p")||0}catch(e){}
+if(!THM[ti])ti=0;if(!PAT[pi])pi=0;
+function applyTheme(){const r=document.documentElement.style;for(const k in THM[ti][1])r.setProperty("--"+k,THM[ti][1][k]);r.setProperty("--pat",PAT[pi][1]);
+ try{localStorage.setItem("pc_t",ti);localStorage.setItem("pc_p",pi)}catch(e){}
+ $("tc").innerHTML=THM.map((t,i)=>`<button class="sw${i==ti?" on":""}" data-t="${i}" aria-label="${t[0]}"><i style="background:linear-gradient(135deg,${t[1].teal} 50%,${t[1].gold} 50%)"></i>${t[0]}</button>`).join("");
+ $("tpt").innerHTML=PAT.map((t,i)=>`<button class="pt${i==pi?" on":""}" data-p="${i}">${t[0]}</button>`).join("")}
+
+const $=id=>document.getElementById(id);let Y=2027;try{const y0=+localStorage.getItem("pc_y");if(y0>=2025&&y0<=2030)Y=y0}catch(e){}
+const MH=["जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"],
+ME=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],
+WS=["रवि","सोम","मंगल","बुध","गुरु","शुक्र","शनि"],WL=["रविवार","सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"];
+const CITY={"दिल्ली":[28.61,77.21],"मुंबई":[19.08,72.88],"कोलकाता":[22.57,88.36],"चेन्नई":[13.08,80.27],"बेंगलुरु":[12.97,77.59],"हैदराबाद":[17.39,78.49],"जयपुर":[26.91,75.79],"लखनऊ":[26.85,80.95],"वाराणसी":[25.32,83.01],"हरिद्वार":[29.95,78.16],"अहमदाबाद":[23.02,72.57],"पटना":[25.59,85.14],"भोपाल":[23.26,77.41],"चंडीगढ़":[30.73,76.78]};
+/* इस दिन जन्मे: [तारीख, महीना, नाम, साल] */
+const FB=[[1,1,"सत्येंद्र नाथ बोस",1894],[3,1,"सावित्रीबाई फुले",1831],[12,1,"स्वामी विवेकानंद",1863],[15,1,"फील्ड मार्शल के.एम. करियप्पा",1899],[23,1,"नेताजी सुभाष चंद्र बोस",1897],[28,1,"लाला लाजपत राय",1865],
+[13,2,"सरोजिनी नायडू",1879],[19,2,"छत्रपति शिवाजी महाराज",1630],[23,3,"राम मनोहर लोहिया",1910],[11,4,"ज्योतिबा फुले",1827],[14,4,"डॉ. भीमराव अंबेडकर",1891],[24,4,"सचिन तेंदुलकर",1973],[30,4,"दादासाहेब फाल्के",1870],
+[2,5,"सत्यजीत राय",1921],[7,5,"रवींद्रनाथ टैगोर",1861],[9,5,"गोपाल कृष्ण गोखले",1866],[22,5,"राजा राममोहन राय",1772],[28,5,"वीर सावरकर",1883],[23,6,"श्यामा प्रसाद मुखर्जी",1901],[26,6,"बंकिमचंद्र चटर्जी",1838],
+[1,7,"डॉ. बिधान चंद्र रॉय",1882],[7,7,"महेंद्र सिंह धोनी",1981],[8,7,"सौरव गांगुली",1972],[10,7,"सुनील गावस्कर",1949],[23,7,"बाल गंगाधर तिलक",1856],[23,7,"चंद्रशेखर आज़ाद",1906],[31,7,"मुंशी प्रेमचंद",1880],
+[2,8,"पिंगली वेंकैया",1876],[12,8,"विक्रम साराभाई",1919],[15,8,"श्री अरविंद",1872],[20,8,"राजीव गांधी",1944],[29,8,"मेजर ध्यानचंद",1905],
+[5,9,"डॉ. सर्वपल्ली राधाकृष्णन",1888],[9,9,"भारतेंदु हरिश्चंद्र",1850],[11,9,"विनोबा भावे",1895],[15,9,"एम. विश्वेश्वरैया",1861],[25,9,"पंडित दीनदयाल उपाध्याय",1916],[28,9,"शहीद भगत सिंह",1907],[28,9,"लता मंगेशकर",1929],
+[2,10,"महात्मा गांधी",1869],[2,10,"लाल बहादुर शास्त्री",1904],[11,10,"जयप्रकाश नारायण",1902],[11,10,"अमिताभ बच्चन",1942],[15,10,"डॉ. ए.पी.जे. अब्दुल कलाम",1931],[19,10,"सुब्रह्मण्यन चंद्रशेखर",1910],[31,10,"सरदार वल्लभभाई पटेल",1875],
+[5,11,"विराट कोहली",1988],[7,11,"सी.वी. रमन",1888],[11,11,"मौलाना अबुल कलाम आज़ाद",1888],[14,11,"पंडित जवाहरलाल नेहरू",1889],[19,11,"रानी लक्ष्मीबाई",1828],[19,11,"इंदिरा गांधी",1917],[30,11,"जगदीश चंद्र बोस",1858],
+[3,12,"डॉ. राजेंद्र प्रसाद",1884],[11,12,"दिलीप कुमार",1922],[14,12,"राज कपूर",1924],[22,12,"श्रीनिवास रामानुजन",1887],[23,12,"चौधरी चरण सिंह",1902],[24,12,"मोहम्मद रफ़ी",1924],[25,12,"अटल बिहारी वाजपेयी",1924],[25,12,"मदन मोहन मालवीय",1861],[28,12,"रतन टाटा",1937]];
+let M=0,S=0,D=[],city="दिल्ली",PB={},NT={},IDX=null,myr=-1,CF="",SF="";
+try{city=localStorage.getItem("pc_city")||city;PB=JSON.parse(localStorage.getItem("pc_bd")||"{}");NT=JSON.parse(localStorage.getItem("pc_nt")||"{}");myr=+(localStorage.getItem("pc_r")||-1);SF=localStorage.getItem("pc_st")||""}catch(e){}
+if(!CITY[city])city="दिल्ली";
+const savePB=()=>{IDX=null;try{localStorage.setItem("pc_bd",JSON.stringify(PB))}catch(e){}},saveNT=()=>{IDX=null;try{localStorage.setItem("pc_nt",JSON.stringify(NT))}catch(e){}};
+const f12=(mn,ap)=>{mn=Math.round(mn);let h=Math.floor(mn/60)%24,m=mn%60,x=h>=12?"PM":"AM";h=h%12||12;return h+":"+String(m).padStart(2,"0")+(ap?" "+x:"")};
+const endP=j=>{const x=new Date((j-2440587.5)*864e5+5.5*36e5);return{d:x.getUTCDate(),m:x.getUTCMonth(),mn:x.getUTCHours()*60+x.getUTCMinutes()}};
+const fEnd=j=>{const p=endP(j);return f12(p.mn,1)+" ("+p.d+" "+MH[p.m]+")"};
+const hw=mn=>{mn=Math.round(mn);const h=Math.floor(mn/60)%24,m=mn%60;return(h<4?"रात":h<12?"सुबह":h<16?"दोपहर":h<19?"शाम":"रात")+" "+(h%12||12)+" बजकर "+m+" मिनट"};
+const born=(d,m)=>FB.filter(b=>b[0]==d&&b[1]==m+1);
+const mine=(d,m)=>PB[d+"-"+(m+1)]||[],nt=(d,m)=>NT[d+"-"+(m+1)]||[];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CGN=["उद्वेग","चर","लाभ","अमृत","काल","शुभ","रोग"],CG0=[0,3,6,2,5,1,4];
+function chog(x){const[la,lo]=CITY[city],nx=sunTimes(Y,M,x.d+1,la,lo)[0]+1440,row=(a,b,st)=>{const L=(b-a)/8;return Array.from({length:8},(_,i)=>{const n=(st+i)%7,g=[1,2,3,5].includes(n);return`<li><span>${f12(a+i*L,1)} – ${f12(a+(i+1)*L,1)}</span><i style="color:${g?"var(--head)":"var(--red)"}">${g?"✔ ":""}${CGN[n]}</i></li>`}).join("")};
+ return`<details class="cg"><summary>🕐 चौघड़िया मुहूर्त (✔ = शुभ)</summary><h3>दिन</h3><ul>${row(x.sr,x.ss,CG0[x.wd])}</ul><h3>रात</h3><ul>${row(x.ss,nx,(CG0[x.wd]+5)%7)}</ul></details>`}
+const CAT={hn:["🪔","हिंदू/राष्ट्रीय"],in:["🌍","अंतर्राष्ट्रीय दिवस"],st:["🛕","राज्य/स्थानीय"],jn:["🖐️","जैन"],bd:["☸️","बौद्ध"],is:["☪️","इस्लाम"],xt:["✝️","ईसाई"],sk:["🙏","सिख"],ps:["🔥","पारसी"]};
+const STATES=[...new Set([...FD.filter(r=>r[4]=="st").map(r=>r[5]),...FR.filter(r=>r[6]=="st").map(r=>r[7])].flatMap(t=>t.split("/")))].sort((a,b)=>a.localeCompare(b,"hi"));
+const rng=a=>f12(a[0],1)+" – "+f12(a[1],1);
+const RI=["🐏","🐂","👫","🦀","🦁","👧","⚖️","🦂","🏹","🐊","🏺","🐟"];
+const GH=[[1,"स्वास्थ्य व थकान पर ध्यान"],[1,"वाणी और धन में सावधानी"],[3,"साहस और सफलता"],[1,"मन अशांत, आराम करें"],[1,"चिंता, सोचकर निर्णय लें"],[3,"बाधाओं पर विजय"],[1,"यात्रा, संबंधों में धैर्य"],[1,"सेहत का ध्यान रखें"],[1,"कामों में देरी संभव"],[3,"कार्यक्षेत्र में सफलता"],[3,"लाभ और मान-सम्मान"],[1,"खर्च बढ़ने के योग"]];
+const AL=[["दीपावली","दिवाली दीवाली diwali deepawali deepavali"],["होली","holi"],["एकादशी","ekadashi"],["पूर्णिमा","purnima poornima"],["अमावस्या","amavasya"],["रक्षा बंधन","rakhi raksha bandhan"],["गणेश","ganesh"],["दशहरा","dussehra dashera"],["नवरात्रि","navratri"],["जन्माष्टमी","janmashtami"],["शिवरात्रि","shivratri"],["ईद","eid"],["क्रिसमस","christmas"],["प्रदोष","pradosh"],["संक्रांति","sankranti"],["लोहड़ी","lohri"],["छठ","chhath"],["करवा","karwa chauth"],["रामनवमी","ram navami"],["राम नवमी","ram navami"],["हनुमान","hanuman"],["वसंत","basant vasant"],["गणतंत्र","republic day"],["स्वतंत्रता","independence day"],["गांधी","gandhi"],["संकष्टी","sankashti"],["धनतेरस","dhanteras"],["भाई दूज","bhai dooj"],["गुरु पूर्णिमा","guru purnima"],["नववर्ष","new year"],["इगास","egas igas bagwal budhi diwali बूढ़ी दिवाली"],["मदर","mother mothers day"],["फ्रेंडशिप","friendship day"],["मित्रता","friendship"],["मज़दूर","labour labor day"],["महिला","womens day"],["बाल दिवस","childrens day"],["शिक्षक","teachers day"],["पर्युषण","paryushan"],["संवत्सरी","samvatsari"],["महावीर","mahavir"],["बुद्ध","buddha vesak"],["मुहर्रम","muharram ashura"],["मिलाद","milad"],["बकरीद","bakrid eid ul adha"],["ईस्टर","easter"],["गुड फ्राइडे","good friday"],["ओणम","onam"],["पोंगल","pongal"],["बिहू","bihu"],["बैसाखी","baisakhi vaisakhi"],["उगादि","ugadi"],["गुड़ी","gudi padwa"],["दुर्गा पूजा","durga puja"],["हरेला","harela"],["फूलदेई","phooldei"],["गुरु नानक","gurpurab guru nanak"],["योग","yoga"],["पर्यावरण","environment"],["गणतंत्र","republic"]];
+$("city").innerHTML=Object.keys(CITY).map(c=>`<option${c==city?" selected":""}>${c}</option>`).join("");
+$("city").onchange=e=>{city=e.target.value;IDX=null;try{localStorage.setItem("pc_city",city)}catch(x){}draw()};
+$("chips").innerHTML=MH.map((n,i)=>`<button data-m="${i}">${n.slice(0,3)}</button>`).join("");
+$("chips").onclick=e=>{const b=e.target.closest("button");if(b)go(+b.dataset.m)};
+$("pv").onclick=()=>go(M-1);$("nx").onclick=()=>go(M+1);
+function buildIdx(){const[la,lo]=CITY[city];IDX=[];for(let m=0;m<12;m++){const nd=new Date(Date.UTC(Y,m+1,0)).getUTCDate();for(let d=1;d<=nd;d++){const x=info(Y,m,d,la,lo),add=(n,ic,ex)=>{let t=n+" "+(ex||"");for(const[a,b]of AL)if(n.includes(a))t+=" "+b;IDX.push({m,d,wd:x.wd,n,ic,t:t.toLowerCase()})};
+ x.fs.forEach(f=>add(f.n,f.k?"🎎":CAT[f.c][0],(f.s||"")+" "+CAT[f.c][1]));x.tags.forEach(t=>add(t,"🌙"));born(d,m).forEach(b=>add(b[2]+" जन्म","★"));mine(d,m).forEach(n=>add(n+" जन्मदिन","🎂"));nt(d,m).forEach(o=>add(o.t,"📝"))}}}
+$("q").oninput=()=>{const q=$("q").value.trim().toLowerCase(),r=$("sr");if(!q){r.hidden=true;return}if(!IDX)buildIdx();const h=IDX.filter(i=>i.t.includes(q)).slice(0,40);r.hidden=false;
+ r.innerHTML=h.length?h.map(i=>`<button data-m="${i.m}" data-dd="${i.d}">${i.ic} <b>${i.d} ${MH[i.m]}</b> ${WS[i.wd]} — ${esc(i.n)}</button>`).join(""):'<p style="padding:6px">कुछ नहीं मिला।</p>'};
+$("sr").onclick=e=>{const b=e.target.closest("button");if(!b)return;go(+b.dataset.m,+b.dataset.dd);$("sr").hidden=true;scrollTo({top:0,behavior:"smooth"})};
+$("td").onclick=()=>{const n=new Date(),yy=n.getFullYear();if(yy>=2025&&yy<=2030)setY(yy,n.getMonth(),n.getDate());else{$("sm").textContent="आज की तारीख इस कैलेंडर की सीमा (2025–2030) से बाहर है।";go(0,1)}};
+$("myr").innerHTML='<option value="-1">— चुनें —</option>'+RS.map((n,i)=>`<option value="${i}"${i==myr?" selected":""}>${RI[i]} ${n}</option>`).join("");
+$("myr").onchange=e=>{myr=+e.target.value;try{localStorage.setItem("pc_r",myr)}catch(x){}draw()};
+function banner(){const n=new Date(),b=$("bn");if(n.getFullYear()!=Y){b.hidden=true;return}const l=nt(n.getDate(),n.getMonth()).filter(o=>!o.done);b.hidden=!l.length;b.textContent="📝 आज के "+l.length+" काम बाकी: "+l.map(o=>o.t).join(" · ")}
+async function card(){const x=D[S-1],T=THM[ti][1],W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d"),F='"Noto Sans Devanagari","Nirmala UI","Mangal",system-ui,sans-serif',pk=x.t>15?"कृष्ण":"शुक्ल";
+ const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,T.deep);gr.addColorStop(1,T.teal);g.fillStyle=gr;g.fillRect(0,0,W,H);
+ const tx=(s,X,Yy,z,col,al,wt)=>{g.font=(wt||"700")+" "+z+"px "+F;g.fillStyle=col;g.textAlign=al||"left";g.textBaseline="alphabetic";g.fillText(s,X,Yy)};
+ tx("umein",60,125,66,"#fff","left","800");const w1=g.measureText("umein").width;tx("world",60+w1,125,66,T.gold,"left","800");
+ try{const ph=localStorage.getItem("pc_photo");if(ph){const im=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=ph});g.save();g.beginPath();g.arc(940,100,70,0,6.283);g.clip();g.drawImage(im,870,30,140,140);g.restore();g.strokeStyle=T.gold;g.lineWidth=6;g.beginPath();g.arc(940,100,70,0,6.283);g.stroke()}}catch(e){}
+ g.fillStyle=T.paper;g.beginPath();g.roundRect?g.roundRect(60,200,960,960,40):g.rect(60,200,960,960);g.fill();
+ tx(WL[x.wd],540,290,64,T.head,"center");
+ tx(String(x.d),540,540,300,(x.wd==0||x.fs.length)?T.red:T.ink,"center","800");
+ tx(MH[M]+" "+Y,540,630,70,T.head,"center");
+ g.strokeStyle=T.gold;g.lineWidth=5;g.beginPath();g.moveTo(140,670);g.lineTo(940,670);g.stroke();
+ [["तिथि",pk+" "+tName(x.t)],["हिंदी मास",HM[x.pm]+" ("+pk+")"],["नक्षत्र",NK[x.nk]],["सूर्योदय/अस्त",f12(x.sr,1)+" / "+f12(x.ss,1)],["राहुकाल",rng(x.rk)],["अभिजीत",rng(x.ab)]].forEach((r,i)=>{tx(r[0],110,745+i*60,38,T.mut,"left","600");tx(r[1],400,745+i*60,40,i==4?T.red:T.ink,"left","700")});
+ const ln=[...(x.fs.some(f=>f.c!="in")?x.fs.filter(f=>f.c!="in"):x.fs).map(f=>f.n),...mine(x.d,M).map(n=>"🎂 "+n)].join(" · ");g.font="700 40px "+F;
+ let lines=[],cur="";for(const wd of ln.split(" ")){const t=cur?cur+" "+wd:wd;if(g.measureText(t).width>860&&cur){lines.push(cur);cur=wd}else cur=t}if(cur)lines.push(cur);
+ lines.slice(0,2).forEach((l,i)=>tx(l,540,1108+i*48,40,T.red,"center"));
+ const f0=x.fs[0];tx(f0?f0.n.split(" · ")[0]+" की हार्दिक शुभकामनाएँ 🙏":"शुभ दिन! 🙏",540,1250,52,T.gold,"center");
+ tx("umeinworld पंचांग "+Y,540,1315,34,"#bfe3df","center","600");
+ const b=await new Promise(r=>c.toBlob(r,"image/png"));return new File([b],`panchang-${x.d}-${M+1}-${Y}.png`,{type:"image/png"})}
+const dlFile=f=>{const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+function setPhoto(d){$("ph").style.backgroundImage=`url(${d})`;$("ph").textContent=""}
+try{const p=localStorage.getItem("pc_photo");if(p)setPhoto(p)}catch(e){}
+$("ph").onclick=()=>$("pf").click();
+$("pf").onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),s=Math.min(im.width,im.height),z=240;c.width=c.height=z;c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,z,z);const d=c.toDataURL("image/jpeg",.85);try{localStorage.setItem("pc_photo",d)}catch(x){}setPhoto(d);URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f)};
+function go(n,d){if(n<0||n>11)return;if(n==M){if(d){S=d;draw()}return}const dir=n>M?"N":"P",pg=$("page"),rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ pg.className="page out"+dir;setTimeout(()=>{M=n;S=d||0;draw();pg.className="page in"+dir},rm?0:250)}
+function speak(s){const sy=window.speechSynthesis;if(!sy){alert("इस ब्राउज़र में बोलने की सुविधा नहीं है।");return}
+ if(sy.speaking){sy.cancel();return}
+ const u=new SpeechSynthesisUtterance(s);u.lang="hi-IN";u.rate=.9;
+ const vs=sy.getVoices(),v=vs.find(v=>/hi[-_]IN/i.test(v.lang));
+ if(v)u.voice=v;else if(vs.length)alert("आपके फोन/ब्राउज़र में हिंदी आवाज़ नहीं मिली। Settings → Text-to-speech में Hindi voice इंस्टॉल करें।");
+ sy.speak(u)}
+function say(){
+ const x=D[S-1],pk=x.t>15?"कृष्ण":"शुक्ल",e=endP(x.end);
+ let s=`${WL[x.wd]}, ${x.d} ${MH[M]} ${Y}. हिंदी मास ${HM[x.pm]}, ${pk} पक्ष. तिथि ${tName(x.t)}, जो ${e.d==x.d&&e.m==M?"":e.d+" "+MH[e.m]+" को "}${hw(e.mn)} तक रहेगी. नक्षत्र ${NK[x.nk]}. सूर्योदय ${hw(x.sr)}, और सूर्यास्त ${hw(x.ss)}. राहुकाल ${hw(x.rk[0])} से ${hw(x.rk[1])} तक रहेगा. अभिजीत मुहूर्त ${hw(x.ab[0])} से ${hw(x.ab[1])} तक है.`;
+ const ev=[...x.fs.map(f=>f.n),...x.tags];if(ev.length)s+=" आज "+ev.join(", ")+" है.";
+ const b=born(x.d,M).map(q=>q[2]);if(b.length)s+=" इस दिन जन्मे: "+b.join(", ")+".";
+ const p=mine(x.d,M);if(p.length)s+=" आपके अपनों का जन्मदिन: "+p.join(", ")+".";
+ speak(s)}
+$("sp").onclick=say;
+function draw(){
+ const[la,lo]=CITY[city],first=new Date(Date.UTC(Y,M,1)).getUTCDay(),nd=new Date(Date.UTC(Y,M+1,0)).getUTCDate();
+ D=Array.from({length:nd},(_,i)=>info(Y,M,i+1,la,lo));
+ const now=new Date(),td=(now.getFullYear()==Y&&now.getMonth()==M)?now.getDate():0;
+ if(!S)S=td||1;
+ const a=D[0].pm,b=D[nd-1].pm;
+ $("hd").innerHTML=`<div><div class="m">${MH[M]}</div><small>${a==b?HM[a]:HM[a]+" – "+HM[b]}</small></div><div><div class="e">${ME[M]} ${Y}</div><small style="text-align:right">विक्रम संवत् ${D[nd-1].sam}</small></div>`;
+ let h=WS.map(w=>`<div class="w">${w}</div>`).join("")+'<div class="c z"></div>'.repeat(first);
+ for(const x of D){const mm=mine(x.d,M),bb=born(x.d,M),lab=mm.length?"🎂 "+esc(mm[0]):(x.fs[0]?x.fs[0].n:x.tags[0]||"");
+  h+=`<button class="c${x.wd==0?" sun":""}${x.fs.some(f=>f.c!="in"&&f.c!="st")||x.tags.some(t=>/संक्रांति/.test(t))?" hol":""}${x.d==S?" sel":""}${x.d==td?" today":""}" data-d="${x.d}">`+
+  `<span class="p">${x.t==15?"○":x.t==30?"●":""}</span><span class="s">${f12(x.sr)}</span><b>${x.d}</b><span class="t">${tName(x.t)}</span><span class="l">${lab}</span><span class="k">${mm.length?"🎂":""}${bb.length?"★":""}${nt(x.d,M).length?"📝":""}</span></button>`}
+ h+='<div class="c z"></div>'.repeat((7-(first+nd)%7)%7);
+ $("page").innerHTML=`<div class="g">${h}</div>`;
+ $("page").querySelectorAll("button.c").forEach(b=>b.onclick=()=>{S=+b.dataset.d;draw()});
+ const okF=f=>(!CF||f.c==CF)&&(f.c!="st"||!SF||(f.s||"").split("/").includes(SF)),it=D.flatMap(x=>x.fs.map(f=>({...f,d:x.d,wd:x.wd}))).filter(okF),vr=re=>D.filter(x=>x.tags.some(t=>re.test(t))).map(x=>x.d).join(", ")||"—";
+ $("fl").innerHTML=`<h3>🗓️ ${MH[M]} के खास दिन और त्योहार</h3><div class="cfl"><button data-cf=""${CF?"":' class="on"'}>सब</button>${Object.keys(CAT).map(k=>`<button data-cf="${k}"${CF==k?' class="on"':""}>${CAT[k][0]} ${CAT[k][1]}</button>`).join("")}</div><label class="stl">राज्य: <select id="stt"><option value="">सभी राज्य</option>${STATES.map(n=>`<option${n==SF?" selected":""}>${n}</option>`).join("")}</select></label>`+
+  (it.length?`<ul class="fu">${it.map(f=>`<li><button data-d="${f.d}" data-n="${f.n}" data-k="${f.k}">${f.k?"🎎":"📅"} <b>${f.d} ${WS[f.wd]}</b> ${esc(f.n)} <span class="ct">${CAT[f.c][0]}${f.s?" "+f.s:""}</span></button></li>`).join("")}</ul>`:`<p style="font-size:.88rem;color:var(--mut)">इस फ़िल्टर में कुछ नहीं।</p>`)+
+  `<p class="vr">🌙 एकादशी: ${vr(/एकादशी/)}<br>🌗 प्रदोष: ${vr(/प्रदोष/)} · पूर्णिमा: ${vr(/^पूर्णिमा/)} · अमावस्या: ${vr(/^अमावस्या/)}<br>🐘 संकष्टी: ${vr(/संकष्टी/)} · विनायक चतुर्थी: ${vr(/विनायक/)} · शिवरात्रि: ${vr(/शिवरात्रि/)}</p>`+(it.some(f=>/\*/.test(f.n))?`<p class="vr">* चांद दिखने पर ±1 दिन।</p>`:"");
+ $("stt").onchange=e=>{SF=e.target.value;try{localStorage.setItem("pc_st",SF)}catch(x){}draw()};
+ {const hs=[8,23].map(dd=>Math.floor(sid(sunLon,jdOf(Y,M,dd))/30)),SS=n=>n==3?"★★★":"★☆☆";
+ $("rsm").textContent="♈ 12 राशियाँ — "+MH[M]+" का संकेत";
+ $("rg").innerHTML=RS.map((n,i)=>{const g=hs.map(r=>GH[(r-i+12)%12]),L=g[0][1]==g[1][1]?`<small><span class="st">${SS(g[0][0])}</span> ${g[0][1]}</small>`:`<small>1–15: <span class="st">${SS(g[0][0])}</span> ${g[0][1]}</small><small>16–अंत: <span class="st">${SS(g[1][0])}</span> ${g[1][1]}</small>`;return`<div class="ri${i==myr?" me":""}"><b>${RI[i]} ${n}</b>${L}</div>`}).join("")}
+ [...$("chips").children].forEach((c,i)=>c.classList.toggle("on",i==M));
+ $("pv").disabled=M==0;$("nx").disabled=M==11;
+ const x=D[S-1],pk=x.t>15?"कृष्ण":"शुक्ल",bb=born(x.d,M),mm=mine(x.d,M);
+ $("dt").innerHTML=`<h2>${WL[x.wd]}, ${x.d} ${MH[M]} ${Y}</h2>${wcard(x)}<dl>`+
+  `<dt>तिथि</dt><dd>${pk} ${tName(x.t)} — ${fEnd(x.end)} तक</dd>`+
+  `<dt>नक्षत्र</dt><dd>${NK[x.nk]}</dd>`+
+  `<dt>हिंदी मास</dt><dd>${HM[x.pm]} ${pk} (पूर्णिमांत) · ${HM[x.am]} (अमांत)</dd>`+
+  `<dt>सूर्योदय</dt><dd>${f12(x.sr,1)}</dd><dt>सूर्यास्त</dt><dd>${f12(x.ss,1)}</dd>`+
+  `<dt>राहुकाल</dt><dd style="color:var(--red)">${rng(x.rk)}</dd><dt>अभिजीत मुहूर्त</dt><dd>${rng(x.ab)}</dd>`+
+  `<dt>योग</dt><dd>${YGN[x.yo]}</dd><dt>करण</dt><dd>${x.kr.filter(Boolean).join(", ")}</dd><dt>चंद्र राशि</dt><dd>${RS[x.cr]}</dd><dt>विक्रम संवत्</dt><dd>${x.sam}</dd></dl>`+chog(x)+
+  `<div class="tg">${x.fs.map(f=>`<button class="fb" data-n="${f.n}" data-k="${f.k}">${f.k?"🎎":CAT[f.c][0]} ${f.n}${f.s?" · "+f.s:""}</button>`).join("")}${[...x.tags,...x.sh,...(x.pan?["पंचक"]:[]),...x.bh.map(b=>"भद्रा "+lmf(b[0],x)+" – "+lmf(b[1],x))].map(t=>`<span>${t}</span>`).join("")}</div>${enLine(x)}`+
+  `<h3>★ इस दिन जन्मे</h3>`+(bb.length?`<ul>${bb.map(q=>`<li>${q[2]}<i>${q[3]}</i></li>`).join("")}</ul>`:`<p style="font-size:.88rem;color:var(--mut)">इस तारीख की कोई एंट्री नहीं।</p>`)+
+  `<h3>🎂 अपनों के जन्मदिन</h3><ul>${mm.map((n,i)=>`<li>${esc(n)}<u data-i="${i}" title="हटाएँ" role="button">✕</u></li>`).join("")}</ul>`+
+  `<div class="add"><input id="nb" placeholder="नाम लिखें" maxlength="40"><button id="ab">जोड़ें</button></div>`+
+  `<h3>📝 नोट्स / ज़रूरी काम</h3><ul>${nt(x.d,M).map((o,i)=>`<li><label><input type="checkbox" data-ni="${i}"${o.done?" checked":""}> <span${o.done?' style="text-decoration:line-through;opacity:.6"':""}>${esc(o.t)}</span></label><u data-nd="${i}" role="button" title="हटाएँ">✕</u></li>`).join("")}</ul><div class="add"><input id="nn" placeholder="काम या नोट लिखें" maxlength="120"><button id="nab">जोड़ें</button></div>`+
+  `<div class="shr"><button id="dl">🖼️ कार्ड डाउनलोड</button><button id="sh">📤 शेयर</button></div>`;
+ const kk=S+"-"+(M+1);
+ $("nab").onclick=()=>{const v=$("nn").value.trim();if(!v)return;(NT[kk]=NT[kk]||[]).push({t:v,done:0});saveNT();draw()};
+ $("nn").onkeydown=e=>{if(e.key=="Enter")$("nab").click()};
+ $("dt").querySelectorAll("[data-ni]").forEach(c=>c.onchange=()=>{NT[kk][+c.dataset.ni].done=c.checked?1:0;saveNT();draw()});
+ $("dt").querySelectorAll("[data-nd]").forEach(u=>u.onclick=()=>{NT[kk].splice(+u.dataset.nd,1);if(!NT[kk].length)delete NT[kk];saveNT();draw()});
+ $("dl").onclick=async()=>dlFile(await card());
+ $("sh").onclick=async()=>{const f=await card(),t=`${WL[x.wd]}, ${x.d} ${MH[M]} ${Y} — ${pk} ${tName(x.t)}${x.fs.length?" · "+x.fs.map(q=>q.n).join(", "):""}\n— umeinworld पंचांग`;
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:t})}catch(e){}}else{dlFile(f);$("sm").textContent="कार्ड डाउनलोड हो गया — WhatsApp खोलकर अटैच करें।";open("https://wa.me/?text="+encodeURIComponent(t))}};
+ banner();
+ {const w=$("wsp");if(w)w.onclick=()=>speakEn(w.dataset.t)}
+ $("ab").onclick=()=>{const v=$("nb").value.trim();if(!v)return;const k=S+"-"+(M+1);(PB[k]=PB[k]||[]).push(v);savePB();draw()};
+ $("nb").onkeydown=e=>{if(e.key=="Enter")$("ab").click()};
+ $("dt").querySelectorAll("u[data-i]").forEach(u=>u.onclick=()=>{const k=S+"-"+(M+1);PB[k].splice(+u.dataset.i,1);if(!PB[k].length)delete PB[k];savePB();draw()})}
+const TH={confetti:{bg:["#2b1055","#7597de"],c:"🎉",p:["🎊","✨","🎈","🎉"],m:"fall"},diya:{bg:["#1b0b00","#5a2a00"],c:"🪔",p:["✨","🪔"],m:"twinkle"},diwali:{bg:["#14062e","#4a0e4e"],c:"🪔",p:["✨","🪔"],m:"burst"},holi:{bg:["#ffffff","#ffd6ec"],c:"🎨",p:[],m:"splash"},fire:{bg:["#1a0500","#6b1e00"],c:"🔥",p:["🔥","✨","🔥"],m:"rise"},kite:{bg:["#3a9bff","#dff4ff"],c:"🪁",p:["🪁","🪁","☁️"],m:"rise"},flowers:{bg:["#134e2a","#5ec47c"],c:"🌸",p:["🌸","🌺","🌼","🍃"],m:"fall"},basant:{bg:["#ffd93b","#fff6c2"],c:"🌼",p:["🌼","🌻","📚"],m:"fall"},moon:{bg:["#050b2e","#1b2a6b"],c:"🌕",p:["⭐","✨"],m:"twinkle"},durga:{bg:["#5b0a14","#d9480f"],c:"🔱",p:["🌺","🪔","✨"],m:"fall"},dussehra:{bg:["#2a0a00","#b3470f"],c:"🏹",p:["✨"],m:"burst"},ram:{bg:["#ff9933","#ffd9a0"],c:"🚩",p:["🌸","🚩","🌼"],m:"fall"},krishna:{bg:["#0b2a5b","#3b7dd8"],c:"🦚",p:["🪈","🦚","🧈","✨"],m:"fall"},ganesh:{bg:["#8f1d1d","#ff9a3c"],c:"🐘",p:["🌺","🪔","🍬"],m:"fall"},rakhi:{bg:["#ff6a88","#ffc3a0"],c:"🪢",p:["💖","🌸"],m:"rise"},shiv:{bg:["#0a0f2e","#2a3a7a"],c:"🔱",p:["🕉️","🔔","✨"],m:"twinkle"},chhath:{bg:["#ff7e29","#ffd27a"],c:"🌅",p:["💧","🌾","🪔"],m:"rise"},karwa:{bg:["#3a0a3a","#b0306a"],c:"🌙",p:["💖","✨","🪔"],m:"twinkle"},flag:{bg:["#ff9933","#138808"],c:"🇮🇳",p:["🎉","✨","🇮🇳"],m:"fall"},snow:{bg:["#0a2a4a","#6aa7d8"],c:"🎄",p:["❄️","⭐","❄️"],m:"fall"},eid:{bg:["#04293a","#0e6b5b"],c:"🌙",p:["⭐","✨","🏮"],m:"twinkle"},lotus:{bg:["#1a5f7a","#9ed8db"],c:"🪷",p:["🪷","✨","💧"],m:"fall"},water:{bg:["#0b4f8a","#7fd1f7"],c:"🌊",p:["💧","🌊"],m:"rise"},harvest:{bg:["#c08a00","#ffe08a"],c:"🌾",p:["🌾","🌼"],m:"fall"},friend:{bg:["#ff9a9e","#fad0c4"],c:"🤝",p:["💛","🌈","✨"],m:"rise"},love:{bg:["#8e1b4f","#ff6a88"],c:"💖",p:["💖","🌹"],m:"rise"},earth:{bg:["#0b3d20","#2e8b57"],c:"🌍",p:["🌳","🍃","🌍"],m:"fall"},yoga:{bg:["#ff9d2e","#ffe0a3"],c:"🧘",p:["🪷","✨","🌿"],m:"rise"}};
+let AN=null;
+function stopAn(){if(AN)cancelAnimationFrame(AN.raf);AN=null}
+function closeAn(){stopAn();$("an").hidden=true;try{speechSynthesis.cancel()}catch(e){}}
+function play(name,k){const T=TH[k];if(!T)return;stopAn();const cv=$("cv"),g=cv.getContext("2d"),W=cv.width=360,H=cv.height=400,rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ $("an").hidden=false;$("at").textContent=name;{const en=enOf(name);$("ae").textContent=en?"Happy "+en+"!":"";$("age").hidden=!en;$("age").onclick=()=>speakEn("Happy "+en+"!")}$("ag").onclick=()=>speak(name.split(" · ")[0]+" की हार्दिक शुभकामनाएँ");
+ let P=[],last=performance.now(),el=0,nb=0;const A=AN={raf:0},rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
+ const em=(up)=>P.push({e:pick(T.p),s:rnd(20,40),x:rnd(0,W),y:up?H+30:-30,vx:rnd(-15,15),vy:up?-rnd(50,120):rnd(50,110),a:rnd(0,6)});
+ const fr=now=>{if(AN!==A)return;const dt=Math.min(.05,(now-last)/1000);last=now;el+=dt;
+  const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,T.bg[0]);gr.addColorStop(1,T.bg[1]);g.fillStyle=gr;g.fillRect(0,0,W,H);
+  if(T.m=="burst"){nb-=dt;if(nb<=0){nb=rnd(.5,1);const cx=rnd(60,W-60),cy=rnd(60,H*.5),h=rnd(0,360);for(let i=0;i<36;i++){const an=i/36*6.283,sp=rnd(60,150);P.push({dot:1,c:`hsl(${h+rnd(-20,20)},95%,60%)`,x:cx,y:cy,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp,gy:80,age:0,L:rnd(1,1.6),s:3})}}if(T.p.length&&Math.random()<dt*2)em(1)}
+  else if(T.m=="splash"){nb-=dt;if(nb<=0){nb=.28;P.push({dot:1,blob:1,c:`hsl(${rnd(0,360)},90%,55%)`,x:rnd(30,W-30),y:rnd(30,H-30),vx:0,vy:0,age:0,L:1.6,s:rnd(30,60)})}}
+  else if(T.m=="twinkle"){if(Math.random()<dt*6)P.push({e:pick(T.p),s:rnd(14,34),x:rnd(10,W-10),y:rnd(10,H-10),vx:0,vy:0,age:0,L:rnd(1.5,3),tw:1})}
+  else if(Math.random()<dt*(rm?2:7))em(T.m=="rise");
+  P=P.filter(p=>{p.age=(p.age||0)+dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.gy)p.vy+=p.gy*dt;
+   if((p.L&&p.age>p.L)||p.y<-60||p.y>H+60)return false;
+   if(p.dot){g.globalAlpha=(p.blob?.7:1)*(1-p.age/p.L);g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.blob?p.s*(.3+p.age/p.L):p.s,0,6.283);g.fill()}
+   else{g.globalAlpha=p.tw?Math.sin(Math.PI*p.age/p.L):1;g.font=p.s+"px serif";g.textAlign="center";g.textBaseline="middle";g.save();g.translate(p.x+(p.tw?0:Math.sin(el*2+p.a)*12),p.y);g.rotate(p.tw?0:Math.sin(el+p.a)*.4);g.fillText(p.e,0,0);g.restore()}
+   return true});
+  g.globalAlpha=1;g.font=110*(1+.08*Math.sin(el*3))+"px serif";g.textAlign="center";g.textBaseline="middle";g.shadowColor="#ffd54a";g.shadowBlur=30;g.fillText(T.c,W/2,H/2);g.shadowBlur=0;
+  if(rm&&el>2)return;A.raf=requestAnimationFrame(fr)};
+ A.raf=requestAnimationFrame(fr)}
+$("ax").onclick=closeAn;$("an").onclick=e=>{if(e.target.id=="an")closeAn()};
+document.addEventListener("click",e=>{const cf=e.target.closest("[data-cf]");if(cf){CF=cf.dataset.cf==CF?"":cf.dataset.cf;draw();return}const b=e.target.closest("[data-n]");if(!b)return;const d=+b.dataset.d;if(d){S=d;draw()}if(b.dataset.k)play(b.dataset.n,b.dataset.k)});
+addEventListener("keydown",e=>{if(e.key=="Escape")closeAn();if(e.target.tagName=="INPUT")return;if(e.key=="ArrowLeft")go(M-1);if(e.key=="ArrowRight")go(M+1)});
+let tx=0;addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>70)go(dx<0?M+1:M-1)},{passive:true});
+/* ---- कुंडली मिलान (अष्टकूट) ---- */
+const KL=[2,5,3,1,0,3,5,2,4,6,6,4],KF=[[0,2,2,1,2,0,0],[2,0,1,2,1,1,1],[2,2,0,0,2,1,1],[2,0,1,0,1,2,1],[2,2,2,0,0,0,1],[0,0,1,2,1,0,2],[0,0,0,2,1,2,0]],
+KVR=[3,2,1,4,3,2,1,4,3,2,1,4],KVN={4:"ब्राह्मण",3:"क्षत्रिय",2:"वैश्य",1:"शूद्र"},
+KVG=["चतुष्पद","मानव","जलचर","वनचर","कीट"],KVM=[[2,1,1,.5,1],[1,2,.5,0,1],[1,.5,2,1,1],[0,0,0,2,0],[1,1,1,0,2]],
+KGA=[0,1,2,1,0,1,0,0,2,2,1,1,0,2,0,2,0,2,2,1,1,0,2,2,1,1,0],KGN=["देव","मनुष्य","राक्षस"],KGM=[[6,6,1],[5,6,0],[1,0,6]],
+KYO=[0,1,2,3,3,4,5,2,5,6,6,7,8,9,8,9,10,10,4,11,12,11,13,0,13,7,1],KYN=["अश्व","गज","मेष","सर्प","श्वान","बिल्ली","मूषक","गाय","भैंस","बाघ","मृग","वानर","नेवला","सिंह"],
+KYM=[[4,2,2,3,2,2,2,1,0,1,3,3,2,1],[2,4,3,3,2,2,2,2,3,1,2,3,2,0],[2,3,4,2,1,2,1,3,3,1,2,0,3,1],[3,3,2,4,2,1,1,1,1,2,2,2,0,2],[2,2,1,2,4,2,1,2,2,1,0,2,1,1],[2,2,2,1,2,4,0,2,2,1,3,3,2,1],[2,2,1,1,1,0,4,2,2,2,2,2,1,2],[1,2,3,1,2,2,2,4,3,0,3,2,2,1],[0,3,3,1,2,2,2,3,4,1,2,2,2,1],[1,1,1,2,1,1,2,0,1,4,1,1,2,1],[3,2,2,2,0,3,2,3,2,1,4,2,2,1],[3,3,0,2,2,3,2,2,2,1,2,4,3,2],[2,2,3,0,1,2,1,2,2,2,2,3,4,2],[1,0,1,2,1,1,2,1,1,1,1,2,2,4]],
+KND=[0,1,2,2,1,0,0,1,2,2,1,0,0,1,2,2,1,0,0,1,2,2,1,0,0,1,2],KNN=["आदि (वात)","मध्य (पित्त)","अंत्य (कफ)"],KGR=["सूर्य","चंद्र","मंगल","बुध","गुरु","शुक्र","शनि"];
+function kmScore(B,G){const pb=B.n*4+B.p-1,pg=G.n*4+G.p-1,rb=Math.floor(pb/9),rg=Math.floor(pg/9),ob=pb%9,og=pg%9,
+ vg=(r,o)=>r==8?(o<=4?1:0):r==9?(o<=4?0:2):[0,0,1,2,3,1,1,4,0,0,1,2][r],vb=vg(rb,ob),vq=vg(rg,og),
+ tr=(a,b)=>((((b-a+27)%27)+1)%9||9),t1=tr(G.n,B.n),t2=tr(B.n,G.n),bad=x=>[3,5,7].includes(x),tb=(bad(t1)?0:1)+(bad(t2)?0:1),
+ la=KL[rb],lg=KL[rg],a=KF[la][lg],b=KF[lg][la],gm=la==lg?5:({"22":5,"12":4,"11":3,"02":1,"01":.5,"00":0})[Math.min(a,b)+""+Math.max(a,b)],
+ d=((rb-rg+12)%12)+1,bk=[2,12,5,9,6,8].includes(d)?0:7,
+ yb=KYO[B.n],yg=KYO[G.n],nb=KND[B.n],ng=KND[G.n],gb=KGA[B.n],gg=KGA[G.n];
+ const R=[["वर्ण",KVR[rb]>=KVR[rg]?1:0,1,`वर ${KVN[KVR[rb]]} · वधू ${KVN[KVR[rg]]}`],
+ ["वश्य",KVM[vb][vq],2,`वर ${KVG[vb]} · वधू ${KVG[vq]}`],
+ ["तारा",tb==2?3:tb==1?1.5:0,3,`गिनती ${t1} और ${t2} (3,5,7 अशुभ)`],
+ ["योनि",KYM[yb][yg],4,`वर ${KYN[yb]} · वधू ${KYN[yg]}`],
+ ["ग्रह मैत्री",gm,5,`वर राशि-स्वामी ${KGR[la]} · वधू ${KGR[lg]}`],
+ ["गण",KGM[gb][gg],6,`वर ${KGN[gb]} · वधू ${KGN[gg]}`],
+ ["भकूट",bk,7,`राशि दूरी ${d}`+(bk?"":" (दोष)")],
+ ["नाड़ी",nb==ng?0:8,8,`वर ${KNN[nb]} · वधू ${KNN[ng]}`]];
+ return{R,rb,rg,tot:R.reduce((t,r)=>t+r[1],0),nd:nb==ng,bkd:bk==0,bkp:bk==0&&(la==lg||(a==2&&b==2)),gnd:KGM[gb][gg]<=1}}
+function kmCalc(){const g=i=>({n:+$("kn"+i).value,p:+$("kp"+i).value});if($("kn0").value===""||$("kn1").value===""){$("kr").innerHTML="";return}
+ const B=g(0),G=g(1),r=kmScore(B,G),v=r.tot>=32?"उत्तम मिलान":r.tot>=25?"अच्छा मिलान":r.tot>=18?"मध्यम (स्वीकार्य) मिलान":"कम मिलान (18 से नीचे)",fm=x=>String(x);
+ let w="";if(r.nd)w+="<p class=kw>⚠ नाड़ी दोष: दोनों की नाड़ी एक है (8 में से 0)।</p>";if(r.bkd)w+="<p class=kw>⚠ भकूट दोष"+(r.bkp?" — राशि-स्वामी समान/मित्र होने से परिहार माना जा सकता है।":"।")+"</p>";if(r.gnd)w+="<p class=kw>⚠ गण दोष: स्वभाव में अंतर।</p>";
+ $("kr").innerHTML=`<table class="kt"><tr><th>कूट</th><th>अंक</th><th>विवरण</th></tr>${r.R.map(x=>`<tr><td>${x[0]}</td><td>${fm(x[1])}/${x[2]}</td><td>${x[3]}</td></tr>`).join("")}</table><div class="kbar"><i style="width:${r.tot/36*100}%"></i></div><div class="kv">कुल: ${fm(r.tot)} / 36 — ${v}</div><small style="color:var(--mut)">वर: ${NK[B.n]} पद ${B.p} · ${RS[r.rb]} राशि &nbsp;|&nbsp; वधू: ${NK[G.n]} पद ${G.p} · ${RS[r.rg]} राशि</small>${w}<p class="note" style="color:var(--mut)">यह प्रचलित पाराशरी तालिकाओं पर आधारित है; वश्य, योनि और गण की तालिकाएँ अलग-अलग पंचांगों में थोड़ी भिन्न होती हैं, इसलिए कुल अंक 1–2 अलग आ सकते हैं। मंगल दोष और पूरी कुंडली की जाँच इसमें शामिल नहीं है — विवाह जैसे निर्णय के लिए किसी योग्य ज्योतिषी से परामर्श लें।</p>`}
+$("kgrid").innerHTML=["वर (लड़का)","वधू (लड़की)"].map((t,i)=>`<div class="kc"><b>${t}</b><select id="kn${i}"><option value="">नक्षत्र चुनें</option>${NK.map((n,j)=>`<option value="${j}">${j+1}. ${n}</option>`).join("")}</select><select id="kp${i}">${[1,2,3,4].map(x=>`<option>${x}</option>`).join("")}</select><input id="kd${i}" type="datetime-local" aria-label="जन्म तारीख-समय"><button id="kb${i}" type="button">जन्म-समय से नक्षत्र निकालें</button><small id="km${i}"></small></div>`).join("");
+[0,1].forEach(i=>{$("kn"+i).onchange=$("kp"+i).onchange=kmCalc;$("kb"+i).onclick=()=>{const v=$("kd"+i).value;if(!v){$("km"+i).textContent="पहले जन्म तारीख-समय भरें।";return}
+ const jd=(Date.parse(v+":00Z")-5.5*36e5)/864e5+2440587.5,l=sid(moonLon,jd),n=Math.floor(l/(360/27)),p=Math.floor((l%(360/27))/(360/108))+1;$("kn"+i).value=n;$("kp"+i).value=p;
+ const e=l%(360/27);$("km"+i).textContent="चंद्र "+l.toFixed(2)+"° → "+NK[n]+" पद "+p+(e<.4||e>360/27-.4?" (नक्षत्र की सीमा के पास — गणना ±0.3° अनुमानित है, पंडित जी से पुष्टि करें)":"");kmCalc()}});
+$("tb").onclick=()=>{const h=$("tp").hidden=!$("tp").hidden;$("tb").setAttribute("aria-expanded",!h)};
+$("tp").onclick=e=>{const a=e.target.closest("[data-t]"),b=e.target.closest("[data-p]");if(a)ti=+a.dataset.t;if(b)pi=+b.dataset.p;if(a||b)applyTheme()};
+/* ---- English शब्द, नाम ---- */
+const WORDS=`abundant|प्रचुर|Fruits are abundant in summer.
+accurate|सटीक|Please give accurate information.
+achieve|हासिल करना|Hard work helps you achieve goals.
+adapt|ढल जाना|Animals adapt to their surroundings.
+ambition|महत्वाकांक्षा|Her ambition is to become a doctor.
+ancient|प्राचीन|India has an ancient culture.
+appreciate|सराहना करना|I appreciate your help.
+attitude|नज़रिया|A positive attitude brings success.
+authentic|असली|This is an authentic recipe.
+awareness|जागरूकता|We need awareness about health.
+balance|संतुलन|Keep a balance between work and rest.
+benefit|लाभ|Yoga has many benefits.
+bravery|बहादुरी|The soldier showed great bravery.
+calm|शांत|Stay calm during exams.
+cautious|सतर्क|Be cautious while crossing the road.
+celebrate|उत्सव मनाना|We celebrate Diwali with lamps.
+challenge|चुनौती|Learning English is a fun challenge.
+character|चरित्र|Honesty shows good character.
+cherish|संजोकर रखना|I cherish my childhood memories.
+commitment|प्रतिबद्धता|Success needs commitment.
+compassion|करुणा|Show compassion to animals.
+confident|आत्मविश्वासी|Be confident and speak clearly.
+consistent|नियमित, स्थिर|Be consistent in your practice.
+courage|साहस|It takes courage to speak the truth.
+creative|रचनात्मक|She is a creative painter.
+curious|जिज्ञासु|Children are curious by nature.
+decision|निर्णय|Take a decision after thinking.
+delicious|स्वादिष्ट|The sweets are delicious.
+determined|दृढ़ निश्चयी|He is determined to win.
+diligent|मेहनती|A diligent student passes easily.
+discipline|अनुशासन|Discipline makes life simple.
+diverse|विविध|India is a diverse country.
+efficient|कुशल|An efficient worker saves time.
+elegant|सुरुचिपूर्ण|She wore an elegant saree.
+encourage|प्रोत्साहित करना|Teachers encourage students.
+endure|सहना|We must endure hard times.
+enthusiasm|उत्साह|He spoke with great enthusiasm.
+essential|अत्यंत आवश्यक|Water is essential for life.
+ethical|नैतिक|Be ethical in business.
+excellent|उत्कृष्ट|You did an excellent job.
+faithful|वफ़ादार|Dogs are faithful friends.
+fortunate|भाग्यशाली|I am fortunate to have good friends.
+generous|उदार|He is generous to the poor.
+genuine|सच्चा|She gave a genuine smile.
+gratitude|कृतज्ञता|Express gratitude to your parents.
+harmony|सद्भाव|People live in harmony here.
+heritage|विरासत|The Red Fort is our heritage.
+honest|ईमानदार|An honest person is respected.
+humble|विनम्र|Stay humble even after success.
+imagine|कल्पना करना|Imagine a world without pollution.
+improve|सुधारना|Read daily to improve English.
+independent|आत्मनिर्भर|She is an independent woman.
+inspire|प्रेरित करना|Great leaders inspire people.
+integrity|सत्यनिष्ठा|A leader needs integrity.
+journey|यात्रा|Life is a beautiful journey.
+kindness|दयालुता|Kindness costs nothing.
+knowledge|ज्ञान|Knowledge is power.
+leisure|फ़ुरसत|I read books in my leisure time.
+loyal|निष्ठावान|He stayed loyal to his friend.
+maintain|बनाए रखना|Maintain a healthy routine.
+modest|सरल, विनम्र|He is modest about his success.
+motivate|प्रेरित करना|Music can motivate me.
+nourish|पोषण देना|Fruits nourish the body.
+obstacle|बाधा|Every obstacle teaches something.
+optimistic|आशावादी|Stay optimistic in tough times.
+patience|धैर्य|Patience is a virtue.
+peaceful|शांतिपूर्ण|The village is peaceful.
+perseverance|लगन|Perseverance leads to success.
+polite|शिष्ट|Always be polite to elders.
+positive|सकारात्मक|Think positive thoughts.
+precious|बेशक़ीमती|Time is precious.
+prepare|तैयारी करना|Prepare well for the interview.
+priority|प्राथमिकता|Health is my first priority.
+progress|प्रगति|We made good progress today.
+punctual|समय का पाबंद|Be punctual for meetings.
+purpose|उद्देश्य|Find your purpose in life.
+reliable|भरोसेमंद|He is a reliable friend.
+respect|सम्मान|Respect your teachers.
+responsible|ज़िम्मेदार|Be responsible for your actions.
+sacrifice|त्याग|Parents make many sacrifices.
+sincere|सच्चे मन से|Offer a sincere apology.
+skillful|निपुण|A skillful potter shapes clay.
+sustain|सहारा देना|Trees sustain life on earth.
+talent|प्रतिभा|She has a talent for singing.
+tradition|परंपरा|Rangoli is a Diwali tradition.
+tranquil|शांत, निश्चल|A tranquil lake at dawn.
+trustworthy|विश्वसनीय|A trustworthy person keeps promises.
+unity|एकता|Unity is strength.
+valuable|मूल्यवान|Your advice is valuable.
+vibrant|जीवंत, चटकीला|Holi is a vibrant festival.
+victory|विजय|Dussehra celebrates the victory of good.
+virtue|सद्गुण|Honesty is a virtue.
+vision|दूरदृष्टि|Have a clear vision for your life.
+wisdom|बुद्धिमत्ता|Wisdom comes with experience.
+wonder|आश्चर्य|I wonder what tomorrow brings.
+worthy|योग्य|He is worthy of the prize.
+yearn|तरसना|They yearn for peace.
+zeal|जोश|She works with zeal.
+grateful|आभारी|I am grateful for your support.
+hopeful|आशान्वित|We are hopeful about the future.`.split("\n").map(l=>l.split("|"));
+const EN=[["दीपावली","Diwali"],["धनतेरस","Dhanteras"],["होलिका","Holika Dahan"],["होली","Holi"],["रक्षा बंधन","Raksha Bandhan"],["दशहरा","Dussehra"],["नवरात्रि","Navratri"],["जन्माष्टमी","Janmashtami"],["गणेश चतुर्थी","Ganesh Chaturthi"],["महाशिवरात्रि","Maha Shivratri"],["राम नवमी","Ram Navami"],["हनुमान जयंती","Hanuman Jayanti"],["वसंत पंचमी","Vasant Panchami"],["मकर संक्रांति","Makar Sankranti"],["लोहड़ी","Lohri"],["पोंगल","Pongal"],["ओणम","Onam"],["बैसाखी","Baisakhi"],["बिहू","Bihu"],["उगादि","Ugadi"],["गुड़ी पड़वा","Gudi Padwa"],["करवा चौथ","Karwa Chauth"],["छठ","Chhath Puja"],["भाई दूज","Bhai Dooj"],["गोवर्धन","Govardhan Puja"],["गुरु पूर्णिमा","Guru Purnima"],["बुद्ध पूर्णिमा","Buddha Purnima"],["शरद पूर्णिमा","Sharad Purnima"],["माघ पूर्णिमा","Magha Purnima"],["कार्तिक पूर्णिमा","Kartik Purnima"],["महावीर जयंती","Mahavir Jayanti"],["गुरु नानक","Guru Nanak Jayanti"],["ईद-उल-फ़ित्र","Eid-ul-Fitr"],["बकरीद","Eid-ul-Adha"],["मुहर्रम","Muharram"],["मिलाद","Milad-un-Nabi"],["क्रिसमस","Christmas"],["ईस्टर","Easter"],["गुड फ्राइडे","Good Friday"],["गणतंत्र","Republic Day"],["स्वतंत्रता","Independence Day"],["गांधी जयंती","Gandhi Jayanti"],["शिक्षक दिवस","Teachers' Day"],["बाल दिवस","Children's Day"],["मदर्स","Mother's Day"],["फादर्स","Father's Day"],["फ्रेंडशिप","Friendship Day"],["महिला दिवस","Women's Day"],["मज़दूर","Labour Day"],["योग दिवस","Yoga Day"],["पर्यावरण दिवस","Environment Day"],["वैलेंटाइन","Valentine's Day"],["नववर्ष","New Year"],["दुर्गा पूजा","Durga Puja"],["काली पूजा","Kali Puja"],["इगास","Igas-Bagwal"],["संवत्सरी","Samvatsari"],["पर्युषण","Paryushan"],["वेसाक","Vesak"],["नवरोज़","Nowruz"],["एकादशी","Ekadashi"]];
+const enOf=n=>{for(const[a,b]of EN)if(n.includes(a))return b;return""};
+const enLine=x=>{const l=[...new Set(x.fs.filter(f=>f.c!="in").map(f=>enOf(f.n)).filter(Boolean))];return l.length?`<div class="en">🔤 English: ${l.join(" · ")}</div>`:""};
+function wcard(x){const doy=Math.floor((Date.UTC(Y,M,x.d)-Date.UTC(Y,0,0))/864e5),w=WORDS[doy%WORDS.length];return`<div class="wc"><div>📖 आज का English शब्द: <b>${w[0]}</b><em>अर्थ: ${w[1]}</em><em>${esc(w[2])}</em></div><button id="wsp" data-t="${esc(w[0]+". "+w[2])}" aria-label="उच्चारण सुनें">🔊</button></div>`}
+function speakEn(t){const sy=window.speechSynthesis;if(!sy)return;if(sy.speaking){sy.cancel();return}const u=new SpeechSynthesisUtterance(t);u.lang="en-IN";u.rate=.85;const v=sy.getVoices().find(v=>/^en[-_](IN|GB|US)/i.test(v.lang));if(v)u.voice=v;sy.speak(u)}
+const lmf=(j,x)=>{const v=Math.round((j-(jdOf(Y,M,x.d)-5.5/24))*1440);return f12(((v%1440)+1440)%1440,1)+(v<0?" (पिछला दिन)":v>=1440?" (अगला दिन)":"")};
+/* ---- वर्ष बदलना ---- */
+function setY(y,m,d){Y=y;IDX=null;try{localStorage.setItem("pc_y",Y)}catch(e){}$("yr").value=Y;$("ttl").textContent="पंचांग कैलेंडर "+Y;document.title="umeinworld पंचांग कैलेंडर "+Y;
+ $("sm").textContent=Y==2027?"":"इस वर्ष के इस्लामी/जैन जैसे चांद-आधारित पर्वों की तारीख उपलब्ध नहीं; बाकी पर्व गणना से हैं।";if(m!=null){M=m;S=d||0}draw()}
+$("yr").innerHTML=[2025,2026,2027,2028,2029,2030].map(y=>`<option>${y}</option>`).join("");$("yr").value=Y;$("yr").onchange=e=>setY(+e.target.value,M,0);
+/* ---- बैकअप ---- */
+$("bk").onclick=()=>{const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("pc_"))o[k]=localStorage.getItem(k)}}catch(e){}dlFile(new File([JSON.stringify({app:"umeinworld-panchang",ver:1,data:o})],"umeinworld-backup.json",{type:"application/json"}))};
+$("rsb").onclick=()=>$("rf").click();
+$("rf").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const j=JSON.parse(t);if(j.app!="umeinworld-panchang")throw 0;Object.entries(j.data).forEach(([k,v])=>{if(/^pc_/.test(k))localStorage.setItem(k,v)});location.reload()}catch(x){alert("यह सही बैकअप फ़ाइल नहीं है।")}})};
+/* ---- .ics ---- */
+function ics(kind){const[la,lo]=CITY[city],E=t=>String(t).replace(/[\\;,]/g,m=>"\\"+m).replace(/\n/g,"\\n"),P=n=>String(n).padStart(2,"0"),st=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",
+ out=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//umeinworld//panchang//HI","CALSCALE:GREGORIAN","X-WR-CALNAME:"+(kind==1?"मेरे जन्मदिन और नोट्स":"पंचांग त्योहार "+Y)],
+ f8=t=>{const x=new Date(t);return""+x.getUTCFullYear()+P(x.getUTCMonth()+1)+P(x.getUTCDate())},
+ ev=(m,d,title,uid,rr,al)=>{const a=Date.UTC(Y,m,d);out.push("BEGIN:VEVENT","UID:"+uid+"@umeinworld","DTSTAMP:"+st,"DTSTART;VALUE=DATE:"+f8(a),"DTEND;VALUE=DATE:"+f8(a+864e5),"SUMMARY:"+E(title));if(rr)out.push("RRULE:FREQ=YEARLY");if(al)out.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+E(title),"TRIGGER:PT9H","END:VALARM");out.push("END:VEVENT")};
+ if(kind==1){for(const[k,l]of Object.entries(PB)){const[d,m]=k.split("-").map(Number);l.forEach((n,i)=>ev(m-1,d,"🎂 "+n+" का जन्मदिन","bd"+k+"-"+i,1,1))}
+  for(const[k,l]of Object.entries(NT)){const[d,m]=k.split("-").map(Number);l.filter(o=>!o.done).forEach((o,i)=>ev(m-1,d,"📝 "+o.t,"nt"+Y+k+"-"+i,0,1))}}
+ else for(let m=0;m<12;m++){const nd=new Date(Date.UTC(Y,m+1,0)).getUTCDate();for(let d=1;d<=nd;d++){const x=info(Y,m,d,la,lo);
+  x.fs.filter(f=>f.c!="in").forEach((f,i)=>ev(m,d,(f.k?"🎎 ":"")+f.n+(f.s?" ("+f.s+")":""),"fs"+Y+m+"-"+d+"-"+i,0,0));
+  x.tags.filter(t=>/एकादशी|पूर्णिमा|अमावस्या|प्रदोष|संकष्टी/.test(t)).forEach((t,i)=>ev(m,d,"🌙 "+t,"tg"+Y+m+"-"+d+"-"+i,0,0))}}
+ out.push("END:VCALENDAR");dlFile(new File([out.join("\r\n")],kind==1?"umeinworld-mine.ics":"umeinworld-panchang-"+Y+".ics",{type:"text/calendar"}))}
+$("ic1").onclick=()=>ics(1);$("ic2").onclick=()=>ics(2);
+/* ---- साल प्रिंट / PDF ---- */
+function printYear(){const[la,lo]=CITY[city];let ph=null;try{ph=localStorage.getItem("pc_photo")}catch(e){}let h="";
+ for(let m=0;m<12;m++){const nd=new Date(Date.UTC(Y,m+1,0)).getUTCDate(),first=new Date(Date.UTC(Y,m,1)).getUTCDay(),Dm=Array.from({length:nd},(_,i)=>info(Y,m,i+1,la,lo)),a=Dm[0].pm,b=Dm[nd-1].pm;
+  const cells=Dm.map(x=>{const f=x.fs.find(f=>f.c!="in"&&f.c!="st")||x.fs.find(f=>f.c!="in");return`<div class="pc${x.wd==0||x.fs.some(f=>f.c!="in"&&f.c!="st")?" r":""}"><b>${x.d}</b><i>${tName(x.t)}</i><u>${f?esc(f.n.split(" · ")[0].slice(0,24)):""}</u><s>${f12(x.sr)}</s></div>`}).join("");
+  const lst=Dm.flatMap(x=>x.fs.filter(f=>f.c!="in"&&(f.c!="st"||!SF||(f.s||"").split("/").includes(SF))).map(f=>x.d+" "+WS[x.wd]+" — "+esc(f.n))).slice(0,28);
+  h+=`<section class="pm"><header>${ph?`<img src="${ph}" alt="">`:""}<div><span class="pl1">umein<em>world</em></span><h1>${MH[m]} ${Y}</h1></div><div class="hr"><p>${HM[a]}${a==b?"":" – "+HM[b]}</p><p>विक्रम संवत् ${Dm[nd-1].sam}</p></div></header><div class="pg">${WS.map(w=>`<div class="pw">${w}</div>`).join("")}${'<div class="pc z"></div>'.repeat(first)}${cells}</div><ul class="pl">${lst.map(t=>`<li>${t}</li>`).join("")}</ul><footer>umeinworld पंचांग ${Y} · सूर्योदय ${city} के अनुसार</footer></section>`}
+ $("pcont").innerHTML=h;document.body.classList.add("printing");setTimeout(()=>print(),200)}
+$("pry").onclick=printYear;addEventListener("afterprint",()=>document.body.classList.remove("printing"));
+applyTheme();
+{const n=new Date();if(n.getFullYear()==Y)M=n.getMonth()}
+draw();
+</script>
+</body>
+</html>
